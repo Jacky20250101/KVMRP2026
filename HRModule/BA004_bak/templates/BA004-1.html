@@ -1,0 +1,126 @@
+{% extends 'main/base.html' %}
+{% block title %}-A0004{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">A0004-傳票登錄</a>{% endblock %}
+{% block content %}
+<div class="row justify-content-md-center hidden-print">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <input type="hidden" id="mode" />
+                    <input type="hidden" id="ORDERnum" />
+					<div class="col-md-1-5">
+                        <label for="datetimepicker" class="me-2 mb-0" style="white-space: nowrap;">傳票日</label>
+                        <div class="input-group" id="datetimepicker" data-target-input="nearest">
+                        <input type="text" class="form-control datetimepicker-input" data-target="#datetimepicker" id="cpdate"/>
+                        <div class="input-group-append" data-target="#datetimepicker" data-toggle="datetimepicker">
+                          <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                        </div>
+					    </div>
+					</div>
+					<div class="col-md-1-5">
+							<label for="CPNO" class="me-2 mb-0" style="white-space: nowrap;">傳票單號</label><input type="text" size="13" class="form-control" id="CPNO" name="CPNO" >
+					</div>
+                </div>
+				
+				<div class="row">
+                    
+					<div class="col-md-1-5">
+							<label for="pdebit" class="me-2 mb-0" style="white-space: nowrap;">借方</label><input type="text" size="7" class="form-control" id="pdebit" name="pdebit" >
+					</div>
+					<div class="col-md-1-5">
+							<label for="pcredit" class="me-2 mb-0" style="white-space: nowrap;">貸方</label><input type="text" size="7" class="form-control" id="pcredit" name="pcredit" >
+					</div>
+					<div class="col-md-1-5">
+							<label for="remark" class="me-2 mb-0" style="white-space: nowrap;">備註</label><input type="text" size="32" class="form-control" id="remark" name="remark" >
+					</div>
+					<div class="text-right">
+						<button type="button" class="btn btn-success" id="btn1">查詢</button>
+					</div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-md-center">
+    <div class="col">
+        <div class="card">
+            <ul class="nav nav-tabs" id="myTabs">
+				<li class="nav-item" id="ll01">
+					<a class="nav-link active" id="tab1-tab" data-bs-toggle="tab" href="#tab1">傳票查詢001</a>
+				</li>
+				<li class="nav-item" id="ll02">
+					<a class="nav-link" id="tab2-tab" data-bs-toggle="tab" href="#tab2">傳票登錄002</a>
+				</li>
+
+			</ul>
+			<div class="tab-content mt-2">
+				<div class="tab-pane fade show active" id="tab1">
+					<div class="card-body">
+					<div id="btnGroup" class="btn-group  d-print-none">
+					<button id="btn02" type="button" class="btn btn-outline-secondary" onclick="Additem();">
+                      <span class="glyphicon glyphicon-plus" aria-hidden="true">新增</span>
+                    </button>
+                    
+					</div>
+						<div class="table-responsive">
+							<table class="table table-striped table-bordered table-hover table-sm" data-maintain-meta-data="true" id="PickDate"></table>
+						</div>
+					</div>
+				</div>
+				<div class="tab-pane fade" id="tab2">
+						<div class="card-body">
+						<div id="btnGroup" class="btn-group  d-print-none">
+						
+						<button id="addbtn2" type="button" class="btn btn-outline-secondary" onclick="Add2();">
+						  <span>插入</span>
+						</button>
+						<button id="savebtn2" type="button" class="btn btn-outline-secondary" onclick="Saveit()">
+							<span>保存</span>
+						</button>
+					</div>
+						<div class="table-responsive">
+								<table class="table table-striped table-bordered table-hover table-sm" data-maintain-meta-data="true" id="PickMin"></table>
+							</div>
+						</div>
+				</div>
+				
+
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl" role="document">
+    <div class="modal-content">
+		<div class="modal-header">
+			<div class="card">
+
+				<div class="card-body">
+						<div class="row">
+	
+							<div class="col-md-2">
+								<input type="text" class="form-control" id="aindex" name="aindex" >
+							</div>
+							
+						</div>
+						<div class="table-responsive">
+						  <table class="table table-striped table-bordered table-hover table-sm" data-maintain-meta-data="true" id="ACNOData"></table>
+					  </div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'A0004.js' %}?version=6"></script>
+{% endblock %}

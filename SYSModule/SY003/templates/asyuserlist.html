@@ -1,0 +1,177 @@
+﻿{% extends 'main/base.html' %}
+{% block title %}-SY003{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">SY003-權限設定</a>{% endblock %}
+{% block content %}
+
+
+<script>
+<!--
+
+var Fields="*"				//查詢的字段,若查詢全部字段可為空,若查詢部份字段,格式為:Fields="field1,field2,field3....."
+var keyField="userno"			//關鍵字段
+var tableName="asyuser"		//表名
+//var xslFile="../listxsl/asyuserlist.aspx"	//xsl文件名
+var xslFile = getcustomizexsl('asyuserlist', '<%=userNo%>', '<%=curFont%>', 'Listxsl');
+    
+var xsldocu = new ActiveXObject("Microsoft.XMLDOM");
+	xsldocu.async=false;
+	xsldocu=commonloadxml(xslFile)
+	var height=parseInt(window.screen.availHeight*90/100,10)		//彈出編輯窗口的高度
+
+	var width=parseInt(window.screen.availWidth*95/100,10)			//寬度
+function doitem(which){
+	window.open("asyuseredit.aspx?editmode=0&userno="+which.userno,thisfuncno.value,"directories=0 height="+height+" width="+width+" top="+((window.screen.availHeight-height)/2-20)+" left="+(window.screen.availWidth-width)/2+" menubar=0 resizable=1 scrollbars=0 toolbar=no")
+	//			 ~~~~~~~~~~~~~			  ~~~~		 ~~~~
+}
+function additem(){
+	window.open("asyuseredit.aspx?editmode=1",thisfuncno.value,"directories=0 height="+height+" width="+width+" top="+((window.screen.availHeight-height)/2-20)+" left="+(window.screen.availWidth-width)/2+" menubar=0 resizable=1 scrollbars=0")
+	//			 ~~~~~~~~~~~~~				
+}
+function opensearch(){
+	var va=window.showModalDialog("asyusersearch.aspx",null,"help:0;status:0;center:1;dialogHeight:360px;dialogWidth:380px;")
+	if (typeof(va)!="undefined")
+	{
+		Sstrhide.value=va.strsql;
+		makelist(1);
+	}
+}
+function getsqlstr()
+{
+		 var xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");	
+		 xmldoc.load("../common/GetWhichPageTmp.xml") 
+		 var node=xmldoc.selectSingleNode("//SEARCH")	
+			node.setAttribute("SQLCON",Sstrhide.value)
+			node.setAttribute("USERNO",userno.value)
+			node.setAttribute("FUNCNO",thisfuncno.value)
+			node.setAttribute("ORDERBY","userno")		
+			node.setAttribute("TABLENAME","asyuser")//設置相關表	
+		var today=new Date();	
+			xmlhttp.Open("POST","../common/noflowgetlistsqlstr.aspx?rptfile="+rptno+"&now="+today,false);
+			xmlhttp.Send(xmldoc);			
+		    return xmlhttp.responseText;	
+		    
+}
+
+function setsession(cursqlstr)
+{
+	var xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+	var today=new Date();
+	var sqlstr = escape(cursqlstr);
+	xmlhttp.Open("POST","../rpt/setrptsession.asp?now="+today+"&sqlstr="+ sqlstr, false);
+	xmlhttp.Send();
+	var test = xmlhttp.responseText;
+}
+
+function showrpt()
+{
+	     rptno=getrpt("asyuser")   
+	     if (rptno!=""){
+	      if(rptno.indexOf(",") != -1){
+	         rptno = rptno.substring(0,rptno.indexOf(","));
+	      }
+          var cursqlstr =  escape(getsqlstr())   
+	        var today=new Date()
+    		    window.showModalDialog("../rpt/commonlistprn.asp?cursqlstr=" + cursqlstr + "&compID=<%=Session["compid"]%>&rptfile=" +rptno+"&now="+today,null,"status=0;dialogHeight="+window.screen.availHeight+"px;dialogwidth=1500 px;dialogtop=0;dialogleft=0;help=0");
+		 }
+}
+
+
+</SCRIPT>
+<div class="row justify-content-md-center hidden-print">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+
+					<div class="text-right">
+					<input type="hidden" id="seltype" name="seltype" value="">
+					<input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+					<input type="hidden" id="mode">
+                    <button type="button" class="btn btn-success" id="btn1">查詢</button>
+
+					</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-md-center">
+    <div class="col">
+        <div class="card">
+            <ul class="nav nav-tabs" id="myTabs">
+				<li class="nav-item" id="ll01">
+					<a class="nav-link active" id="tab1-tab" data-bs-toggle="tab" href="#tab1">清單</a>
+				</li>
+				<li class="nav-item" id="ll02">
+					<a class="nav-link" id="tab2-tab" data-bs-toggle="tab" href="#tab2">資料</a>
+				</li>
+
+			</ul>
+			<div class="tab-content mt-2">
+				<div class="tab-pane fade show active" id="tab1">
+					<div class="card-body">
+
+						<div class="table-responsive">
+							<table class="table table-striped table-bordered table-hover table-sm" data-maintain-meta-data="true" id="PickDate"></table>
+						</div>
+					</div>
+				</div>
+				<div class="tab-pane fade" id="tab2">
+					<div class="card-body">
+					<div class="row">
+
+					<div id="btnGroup" class="btn-group  d-print-none">
+                        帳號<input type="text" style='width:120px;' id="userid"  >
+                        名稱<input type="text" style='width:200px;' id="username" >
+                    <button id="btn02" type="button" class="btn btn-outline-secondary" onclick="Additem();">
+                      <span class="glyphicon glyphicon-plus" aria-hidden="true">插入</span>
+                    </button>
+                    <button id="savebtn2" type="button" class="btn btn-outline-secondary" onclick="Saveit()">
+                        <span class="glyphicon glyphicon-saved" aria-hidden="true">保存</span>
+                    </button>
+					</div>
+					</div>
+						<div class="table-responsive">
+							<table class="table table-striped table-bordered table-hover table-sm" data-maintain-meta-data="true" id="Pickuser"></table>
+						</div>
+					</div>
+                </div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl" role="document">
+    <div class="modal-content">
+		<div class="modal-header">
+			<div class="card">
+
+				<div class="card-body">
+						<div class="row">
+
+							<div class="col-md-2">
+								<input type="text" class="form-control" id="aindex" name="aindex" >
+							</div>
+
+						</div>
+						<div class="table-responsive">
+						  <table class="table table-striped table-bordered table-hover table-sm" data-maintain-meta-data="true" id="ACNOData"></table>
+					  </div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'SY002.js' %}?version=5"></script>
+{% endblock %}
+
+

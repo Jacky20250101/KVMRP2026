@@ -1,0 +1,57 @@
+{% extends 'main/base.html' %}
+{% block title %}-P0003{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">P0003-標籤資料</a>{% endblock %}
+{% block content %}
+
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="card-title">標籤資料</h5>
+				<!--<select onchange="getProdinfo(this)" style="width:10" class="form-control" id="sel1">
+                        <option value="barcodedata" selected="selected">舊出標系統</option>
+						<option value="barcodedataWT" >出標系統</option>
+                </select>-->
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table
+                            class="table"
+                            data-maintain-meta-data="true"
+                            id="barcodedata"
+                            data-show-multi-sort="true"
+                            data-show-export="true"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="workOrderModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel2" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel2">工單明細</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table
+                            class="table"
+                            data-maintain-meta-data="true"
+                            id="workOrder_s"
+                            data-show-multi-sort="true"
+                            data-show-export="true"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'P0003/js/main.js' %}"></script>
+{% endblock %}

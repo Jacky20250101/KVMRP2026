@@ -1,0 +1,71 @@
+{% extends 'main/base.html' %}
+{% block title %}-B0007{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">B0007-FS電宰明細</a>{% endblock %}
+{% block content %}
+<div class="row justify-content-md-center d-print-none">
+    <div class="col-md-11">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+			</div>
+			<div class="card-body">
+			<div class="row">
+					
+				<div class="col-md-1-5">電宰日：</div>
+				<div class="col-md-3">
+					<div class="input-group" id="datetimepicker" data-target-input="nearest">
+						<input type="text" class="form-control datetimepicker-input" data-target="#datetimepicker" id="date"/>
+						<div class="input-group-append" data-target="#datetimepicker" data-toggle="datetimepicker">
+							<div class="input-group-text"><i class="fa fa-calendar"></i></div>
+						</div>
+					</div>
+				</div>
+				
+					
+				<div class="text-right">
+				<button type="button" class="btn btn-success" id="btn1">查詢</button>
+				</div>
+				<div>
+					
+            
+			</div>
+				
+            
+            
+        </div>
+		</div>
+		
+	</div>
+	</div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <div class="card">
+		
+            <div class="card-body">
+			<div id="btnGroup" class="btn-group d-print-none">
+					<button id="btn02" type="button"  class="btn btn-success me-2" onclick="QuoteExcel();">
+                      <span class="glyphicon glyphicon-export" >Excel</span>
+                    </button>
+					
+                </div>
+				
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover table-sm text-nowrap"
+                           id="produceData"
+                           data-show-multi-sort="true"
+                    ></table>
+                </div>
+            </div>
+			
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'B0007/js/main.js' %}?version=1"></script>
+{% endblock %}

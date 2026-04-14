@@ -1,0 +1,49 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block title %}登入{% endblock %}
+{% block brand %}<a class="navbar-brand active h1">登入</a>{% endblock %}
+{% block content %}
+<div class="row justify-content-md-center">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="panel-title">
+                    使用者登入
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{% url 'account:login' %}">
+                    {% csrf_token %}
+					<div class="row">
+					<div class="form-group">
+                        <label for="compinfo">公司</label>
+                        <div class="col-md-3">
+                        <select class="form-control" id="comp" name="comp" style="width:160px;" >
+                            <option value="" selected="selected">請選擇</option>
+                        </select>
+						</div>
+                    </div>
+					</div>
+                    <div class="col-md-5">
+                        <label for="username">帳號</label>
+                        <input type="text" class="form-control" id="username" name="username" style="width:180px;" placeholder="帳號輸入">
+                    </div>
+                    <div class="col-md-5">
+                        <label for="password">密碼</label>
+                        <input type="password" class="form-control" id="password" name="password" style="width:180px;" placeholder="密碼輸入">
+                    </div>
+                    {% if nextURL %}
+                        <input type="hidden" name="nextURL" value="{{ nextURL }}">
+                    {% endif %}
+                    <div class="text-right">
+                        <button class="btn btn-success" type="submit" value="送出">送出</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block js %}
+<script src="{% static 'login.js' %}?version=1"></script>
+{% endblock %}

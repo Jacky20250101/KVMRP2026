@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* 样式化选项卡容器 */
+    .tab-container {
+      display: flex;
+    }
+
+    /* 样式化选项卡按钮 */
+    .tab-button {
+      cursor: pointer;
+      padding: 10px;
+      margin: 5px;
+      border: none;
+      background-color: #f1f1f1;
+    }
+
+    /* 隐藏所有选项卡内容 */
+    .tab-content {
+      display: none;
+      width: 100%;
+    }
+
+    /* 显示当前选项卡内容 */
+    .tab-content.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<div class="tab-container">
+  <!-- 选项卡按钮 -->
+  <button class="tab-button" onclick="showTab(0)">Div 1</button>
+  <button class="tab-button" onclick="showTab(1)">Div 2</button>
+  <button class="tab-button" onclick="showTab(2)">Div 3</button>
+</div>
+
+<!-- 选项卡内容 -->
+<div class="tab-content" id="tab1">Content for Div 1</div>
+<div class="tab-content" id="tab2">Content for Div 2</div>
+<div class="tab-content" id="tab3">Content for Div 3</div>
+
+<script>
+  // JavaScript函数来切换选项卡内容的可见性
+  function showTab(tabIndex) {
+    // 隐藏所有选项卡内容
+    var tabContents = document.getElementsByClassName("tab-content");
+    for (var i = 0; i < tabContents.length; i++) {
+      tabContents[i].classList.remove("active");
+    }
+
+    // 显示所选选项卡内容
+    document.getElementById("tab" + (tabIndex + 1)).classList.add("active");
+  }
+</script>
+
+</body>
+</html>

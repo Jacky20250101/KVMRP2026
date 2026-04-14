@@ -1,0 +1,229 @@
+{% extends 'main/base.html' %}
+{% block title %}-BA003{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">BA003-廠商資料</a>{% endblock %}
+{% block content %}
+<style>
+.newaddtbleft {
+    width: 110px;
+    white-space: nowrap;
+    padding: 4px 6px; /* 內距，讓背景顏色看起來不擠 */
+    font-family: "Microsoft JhengHei", Arial, sans-serif;
+	font-weight: bold; /* 粗體 */
+    font-size: 20px;   /* 字體大小 */
+}
+
+/* 淡藍色背景 */
+.bg-lightblue {
+    background-color: #e6f2ff; /* 淺藍色 */
+}
+
+/* 輸入欄位容器：統一右間距 */
+.input-wrapper {
+    white-space: nowrap;
+    margin-right: 16px; /* 欄位之間的距離 */
+}
+
+/* 彈性排列容器 */
+.flex-row {
+    display: flex;
+    align-items: center;
+}
+</style>
+<div class="row justify-content-md-center hidden-print">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+					
+					<div class="text-right">
+					<input type="hidden" id="seltype" name="seltype" value="">
+					<input type="hidden" id="compid" name="w" value="{{comp}}">
+					<input type="hidden" id="mode" value="">
+                    <button type="button" class="btn btn-success" id="btn1">查詢</button>
+										
+					</div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-md-center">
+    <div class="col">
+        <div class="card">
+            <ul class="nav nav-tabs" id="myTabs">
+				<li class="nav-item" id="ll01">
+					<a class="nav-link active" id="tab1-tab" data-bs-toggle="tab" href="#tab1">廠商列表</a>
+				</li>
+				<li class="nav-item" id="ll02">
+					<a class="nav-link" id="tab2-tab" data-bs-toggle="tab" href="#tab2">廠商資料</a>
+				</li>
+				
+			</ul>
+			<div class="tab-content mt-2">
+				<div class="tab-pane fade show active" id="tab1">
+					<div class="card-body">
+					<div class="row">
+					
+					<div id="btnGroup" class="btn-group  d-print-none">
+                    <button id="btn02" type="button" class="btn btn-outline-secondary" onclick="Additem();">
+                      <span class="glyphicon glyphicon-plus" aria-hidden="true">新增</span>
+                    </button>
+
+					</div>
+					</div>
+						<div class="table-responsive">
+							<table class="table table-striped table-bordered table-hover table-sm" data-maintain-meta-data="true" id="ProdData"></table>
+						</div>
+					</div>
+				</div>
+				<div class="tab-pane fade" id="tab2">
+					<div class="card-body">
+					<div id="btnGroup" class="btn-group  d-print-none">
+						<button id="savebtn2" type="button" class="btn btn-outline-secondary" onclick="Saveit()">
+						<span>保存</span>
+					</button>
+					</div>
+					<div class="table-responsive">
+                        <div style="display: flex; align-items: center;">
+							<div class="newaddtbleft bg-lightblue">廠商編號</div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="8" id="vendno" name="w">
+							</div>
+							<div class="newaddtbleft bg-lightblue">廠商</div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="12" id="vendname" name="w">
+							</div>
+							<div class="newaddtbleft bg-lightblue">統一編號</div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="8" id="serno" name="w">
+								
+							</div>
+						</div>
+						<div style="display: flex; align-items: center;">
+							<div class="newaddtbleft bg-lightblue">簡稱</div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="8" id="shortname" name="w">
+							</div>
+							<div class="newaddtbleft bg-lightblue">負責人</div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="12" id="boss" name="w">
+							</div>
+							<div class="newaddtbleft bg-lightblue">聯絡地址</div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="20" id="connaddr" name="w">
+							</div>
+							
+						</div>
+						<div style="display: flex; align-items: center;">
+							<div class="newaddtbleft bg-lightblue">行動</div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="8" id="movetel" name="w">
+							</div>
+							<div class="newaddtbleft bg-lightblue">電話</div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="12" id="offtel1" name="w">
+							</div>
+							<div class="newaddtbleft bg-lightblue">備註</div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="20" id="remark1" name="w">
+							</div>
+						</div>
+						<div style="display: flex; align-items: center;">
+							<div class="newaddtbleft bg-lightblue">聯絡人</div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="8" id="connectman" name="w">
+								
+							</div>
+							<div class="newaddtbleft bg-lightblue">傳真</div>
+							<div style="white-space: nowrap;">
+								
+								<input type="text" size="10" id="fax" name="w">
+							</div>
+							<div class="newaddtbleft bg-lightblue">公司地址</div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="20" id="compaddr" name="w">
+							</div>
+							
+						</div>
+						<div style="display: flex; align-items: center;">
+							<div class="newaddtbleft bg-lightblue">結帳日</div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="8" id="accutday" name="w">
+							</div>
+							<div class="newaddtbleft bg-lightblue">票期天數</div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="8" id="daynum" name="w">
+							</div>
+							<div class="newaddtbleft bg-lightblue">稅率</div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="2" id="taxtype" name="w">
+								<input type="text" size="8" id="taxdesc" name="w1">
+								<button class="selbutton" onclick="selparttype('unit')" name="selbutton">...</button>
+							</div>
+						</div>
+						<div style="display: flex; align-items: center;">
+							<div class="newaddtbleft bg-lightblue">結帳折數</div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="8" id="salerate" name="w">
+							</div>
+							
+							<div class="newaddtbleft bg-lightblue">聯絡人2</div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="8" id="connectman2" name="w">
+							</div>
+							<div class="newaddtbleft bg-lightblue">銀行帳號</div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="8" id="bankacno" name="w">
+							</div>
+						</div>
+						<!--
+						<div style="display: flex; align-items: center;">
+							
+							<div class="newaddtbleft bg-lightblue"></div>
+							<div style="white-space: nowrap;">
+								<input type="text" size="8" id="trademode" name="w">
+							</div>
+							<div class="newaddtbleft bg-lightblue"></div>
+							<div style="white-space: nowrap;">
+								<input type="text" id="paycode" name="w">
+							</div>
+						</div>-->
+					</div>
+				
+			</div>
+		</div>
+	</div>
+</div>
+</div>
+</div>
+<div class="modal fade bd-example-modal-xl" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">產品類</h5>
+      </div>
+      <div class="modal-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-hover table-sm" id="part_data"></table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">關閉</button>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'BA003.js' %}?version=2"></script>
+{% endblock %}

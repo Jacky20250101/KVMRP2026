@@ -1,0 +1,192 @@
+{% extends 'main/Editbase.html' %}
+{% block title %}-PU001{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">報價單</a>{% endblock %}
+{% block content %}
+<div class="row justify-content-md-center d-print-none">
+    <div class="col-md-11">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+			<input type="button" class="button" id="copybt" value="複製" style="display:none" onclick="doCopy()">
+			<INPUT type="button" class="button" value="保存" id=btsave name=btsave onclick="SaveData(this)" ACCESSKEY="s" TITLE="按&quot;ALT+S&quot;鍵保存">
+			<INPUT type="button" class="button" value="列印" id=btprn name=btsave onclick="print(this)" ACCESSKEY="s" TITLE="按&quot;ALT+S&quot;鍵保存">
+			<input type="button" class="button" value="刪除" id="delbt" name="delbt" onclick="deleted(this)" ACCESSKEY="d" TITLE="按&quot;ALT+D&quot;鍵刪除">
+			<span id="spanb" style="display:none">
+				<INPUT type="button" class="button" value="<%=GetString("ccountersign")%>" id=bteb name=bteb onclick="lock_doflowonclick(this,'bo')" ACCESSKEY="d" TITLE="按&quot;ALT+D&quot;鍵會簽">
+				<INPUT type="button" class="button" value="<%=GetString("ccountersignj")%>" id=btrb name=btrb onclick="lock_doflowonclick(this,'br')" ACCESSKEY="r" TITLE="按&quot;ALT+R&quot;鍵拒簽">
+				<INPUT type="button" class="button" value="<%=GetString("ccancelop")%>" id=btcb name=btcb onclick="lock_doflowonclick(this,'bc')" ACCESSKEY="c" TITLE="按&quot;ALT+C&quot;鍵取消">
+			</span>
+			<span id="spanc" style="display:none">
+				<INPUT type="button" class="button" value="<%=GetString("cbluepencil")%>" id=btec name=btec onclick="this.disabled=true;lock_doflowonclick(this,'co');" ACCESSKEY="d" TITLE="按&quot;ALT+D&quot;鍵審核">
+				<INPUT type="button" class="button" value="<%=GetString("cbluepencilj")%>" id=btrc name=btrc onclick="lock_doflowonclick(this,'cr')" ACCESSKEY="r" TITLE="按&quot;ALT+R&quot;鍵拒絕審核">
+				<INPUT type="button" class="button" value="<%=GetString("ccancelop")%>" id=btcc name=btcc onclick="lock_doflowonclick(this,'cc')" ACCESSKEY="c" TITLE="按&quot;ALT+C&quot;鍵取消">
+			</span>
+			<span id="spand" style="display:none">
+				<INPUT type="button" class="button" value="<%=GetString("capprove")%>" id=bted name=bted onclick="this.disabled=true;lock_doflowonclick(this,'do');" ACCESSKEY="d" TITLE="按&quot;ALT+D&quot;鍵核准">
+				<INPUT type="button" class="button" value="<%=GetString("capprovej")%>" id=btrd name=btrd onclick="lock_doflowonclick(this,'dr')" ACCESSKEY="r" TITLE="按&quot;ALT+R&quot;鍵拒絕核准">
+				<INPUT type="button" class="button" value="<%=GetString("ccancelop")%>" id=btcd name=btcd onclick="lock_doflowonclick(this,'dc')" ACCESSKEY="c" TITLE="按&quot;ALT+C&quot;鍵取消">
+			</span>
+			<input type="hidden" id=thisfuncno value="PU_PU_QUOT">
+			<input type="hidden" id=userno value="{{ user }}">
+			</div>
+			<div class="card-body">
+                <div class="row">
+				<div class="col-md13" id="odquotno" ></div>
+					<div class="text-md25" style=""><input type=text style="width: 120px;" id=lpuquotno name=w1 onkeyup="dosetfocus(this,'w1')" onchange="headchange(this,'puquotno')" size="14" value="{{ no }}" title="billnotitle">
+				</div>			
+				<div class="col-md13" id="dodt"  ></div>
+							
+				<div class="text-md15" ><input type="text" style="width: 120px;" id="ldodt" name=w1 onkeyup="dosetfocus(this,'w1')" onblur="checkd(this);lldodt.value=this.value" size="14" onchange="headchange(this,'dodt')" size="14">
+				</div>
+				<div class="col-md13" id="duedt"  ></div>
+				<div class="text-md15" ><input type="text" style="width: 120px;" id=lduedt name=w1 onkeyup="dosetfocus(this,'w1')" onblur=checkd(this) onChange="headchange(this,'duedt')" size="14">
+				</div>
+
+                </div>
+				<div class="row">
+					<div class="col-md13"  id="doby"></div>
+					<div class="text-md25">			
+						<input type="text" id=ldoby style="width: 120px;"  name=w1 onkeyup="if(event.keyCode==13){seldoby('no')}" onChange="headchange(this,'doby')" size="14">
+						<input type="text" id=lname style="width: 120px;" readonly size="14" class=readonly name="text">
+					</div>			
+					<div class="col-md13"  id="certicode" ></div>
+							
+					<div class="text-md15"><input type="text" style="width: 120px;" size="14" id=lpuquotref name=w1 onkeyup="dosetfocus(this,'w1')" onChange="headchange(this,'puquotref')">
+					</div>
+                </div>
+				<div class="row">
+					<div class="col-md13"  id="apuaccno"></div>
+					<div class="text-md25">			
+					<input type=text id=lvendno style="width: 80px;"  name=w1 onkeyup="if(event.keyCode==13){selheadvendno('lvendno','lvendname','vendno')}" size=12 oncontextmenu="addBase('AC_BA_VEND','vendno',this.value)">
+ 								<button class="btn btn-outline-secondary" type="button" id="workOrderbtn" onclick="selvender('lvendno','lvendname','vend')" data-toggle="modal" data-target="#exampleModal">
+                                    <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                                </button>
+								<input type="text" style="width: 160px;" id=lvendname readonly class=readonly value="">
+					</div>			
+					<div class="col-md13"  id="curcode"></div>
+					<div class="text-md15">			
+						<select class="form-control" style="width: 150px;" id="selcurcode">
+						</select>
+					</div>
+                </div>
+				<div class="row">
+
+					<div class="col-md13"  id="paycode"></div>
+					<div class="text-md25">			
+					<INPUT id=paynum style="width: 100px;" oncontextmenu="addBase('OD_BA_PAY','paynum',this.value)"  name="w1" size="14" onkeyup="if (event.keyCode==13) {doselpay(this,'no','paynum')}" onchange="headchange(this,'paynum')">
+								<button id="selbutton" class="selbutton" onclick="doselpay(paynum,'yes','paynum')">...</button>
+								<INPUT class="readonly" id="paydesc" style="width: 120px;" size="14" readonly style="width:82%">
+					</div>			
+					<div class="col-md13"  id="taxtype" ></div>
+					<div class="text-md15">		
+					<select class="form-control" style="width: 110px;" id="seltaxcode">
+
+                    </select>
+					</div>
+                </div>
+				<div class="row">
+					<div class="col-md13"  id="trademode" ></div>
+							
+					<div class="text-md25"><INPUT id=tradeno style="width: 100px;" oncontextmenu="addBase('OD_BA_TERM','tradeno',this.value)" name="w1" size="14" onkeyup="if (event.keyCode==13) {doseltrade(this,'no','tradeno')}" onchange="headchange(this,'tradeno')">
+								<button id="selbutton" class="selbutton" onclick="doseltrade(tradeno,'yes','tradeno')">...</button>
+								<INPUT class="readonly" id="trademodedesc" style="width: 120px;" size="14" >
+					</div>			
+                </div>
+				<div class="row">
+					<div class="col-md13"  id="shiptono" ></div>
+					<div class="text-md25"><input type="text" name=w1 id=lshiptono style="width: 100px;" size="14" onkeyup="if(event.keyCode==13){selvendno(this,lshipcom,'no')}" onchange="headchange(this,'shiptono')" oncontextmenu="addBase('AC_BA_VEND','vendno',this.value)">
+ 								<button id="selbutton" class="selbutton" name='selbutton' onclick="selvendno(lshiptono,lshipcom,'yes')">...</button> 
+ 								<input type=text id=lshipcom style="width: 140px;" readonly class=readonly style="width:82%">
+					</div>	
+					<div class="col-md13"  id="apuChangeToPu" ></div>
+					<div class="text-md15"><input type=text style="width: 140px;" size="14" readonly class=readonly id=topur ondblclick="openpur()" style="cursor:hand">
+					</div>
+                </div>
+				<div class="row">
+					<div class="col-md13"  id="otaxadjust"></div>
+					<div class="text-md25">			
+					<input type="text" id=lotaxchg style="width: 100px;" readonly class=readonly size=12 style="text-align:right">
+					</div>
+					<div class="col-md13"  id="ptaxadjust" ></div>
+					<div class="text-md15">
+					<input type="text" id=lptaxchg style="width: 100px;" readonly class=readonly size=12 style="text-align:right">
+					</div>	
+                </div>
+				<div class="row">
+					<div class="col-md13"  id="osum"></div>
+					<div class="text-md25">			
+					<input type="text" id=losum style="width: 100px;" name="losum" readonly class=readonly size="14" style="text-align:right">
+					</div>
+					<div class="col-md13"  id="otax"></div>
+					<div class="text-md15">			
+					<input type="text" id=lotax style="width: 100px;" name="lotax" readonly class=readonly size="14" style="text-align:right">
+					</div>			
+					
+					<div class="col-md13"  id="otot"></div>
+					<div class="text-md13">			
+					<input type="text" id=lotot style="width: 100px;" name="lotot" readonly class=readonly size=12 style="text-align:right">
+					</div>			
+					
+                </div>
+				<div class="row">
+
+					<div class="col-md13"  id="psum" ></div>
+					<div class="text-md25">
+					<input type="text" id=lpsum style="width: 100px;" name="lpsum" readonly class=readonly size="14" style="text-align:right">
+					</div>
+					<div class="col-md13"  id="ptax" ></div>
+					<div class="text-md15">
+					<input type="text" id=lptax style="width: 100px;" name="lptax" readonly class=readonly size="14" style="text-align:right">
+					</div>
+					<div class="col-md13"  id="ptot" ></div>
+					<div class="text-md13">
+					<input type="text" id=lptot style="width: 100px;" name="lptot" readonly class=readonly size=12 style="text-align:right">
+					</div>
+                </div>
+				<div class="row">
+
+					<div class="col-md13"  id="remark"></div>
+					<div class="text-md35">			
+					<input type=text id=lremark style="width: 360px;" size="93" size="14" onchange="headchange(this,'remark')" name=w1 onkeyup="dosetfocus(this,'w1')" oncontextmenu="addBase('AC_BA_REM')">
+ 								<button id="selbutton" class="selbutton" name='selbutton' onclick="selremark(lremark)">...</button> 
+					</div>			
+					
+                </div>
+	
+                </div>
+			</div>
+	</div>
+</div>
+{% include 'main/Vend.html' %}
+
+
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+            </div>
+            <div class="card-body">
+				<div id="btnGroup01" class="input-group">
+                    <button id="btn01" type="button" class="btn btn-outline-secondary" onclick="AddItem();">
+					<span class="glyphicon glyphicon-ok" aria-hidden="true"></span>新增
+					</button>
+				</div>
+				<div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover table-sm text-nowrap"
+                           id="produceData"
+                           data-show-multi-sort="true"></table>
+				</div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+            
+
+
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'PU001/js/PUEdit.js' %}?version=1"></script>
+{% endblock %}

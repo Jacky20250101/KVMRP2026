@@ -1,0 +1,89 @@
+{% extends 'main/base.html' %}
+{% block title %}-I0004{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">I0004-新增揀貨條碼</a>{% endblock %}
+{% block content %}
+<div class="row justify-content-md-center hidden-print">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-1-5">
+                        營運中心:
+                    </div>
+                    <div class="col-md-5">
+                        <select class="form-control" id="sel1">
+                            <option value="" selected="selected">請選擇</option>
+                        </select>
+                    </div>
+                
+					<div class="text-right">
+						<button type="button" class="btn btn-success" id="btn1">查詢</button>
+					</div>
+				</div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="card-title">標籤資料</h5>
+            </div>
+            <div class="card-body">
+                <div id="btnGroup01" class="input-group">
+                    <button id="btn01" type="button" class="btn btn-outline-secondary" onclick="PickShow();">
+                        <span class="glyphicon glyphicon-search" aria-hidden="true">選擇單號</span>
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover table-sm" data-maintain-meta-data="true" id="barcodeDate"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">出貨單號</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+          <div id="btnGroup02" class="row">
+              <div class="col-md-6">
+                  <button id="btn02" type="button" class="btn btn-outline-secondary" onclick="pickAdd();">
+                      <span class="glyphicon glyphicon-plus" aria-hidden="true">確認新增</span>
+                  </button>
+              </div>
+              <div class="col-md-6">
+                  <div class="input-group" id="datetimepicker" data-target-input="nearest">
+                      <input type="text" class="form-control datetimepicker-input" data-target="#datetimepicker" id="date"/>
+                      <div class="input-group-append" data-target="#datetimepicker" data-toggle="datetimepicker">
+                          <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          <div class="table-responsive">
+              <table class="table table-striped table-bordered table-hover table-sm" data-maintain-meta-data="true" id="PickDate"></table>
+          </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'I0004/js/main.js' %}"></script>
+{% endblock %}

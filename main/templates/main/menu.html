@@ -1,0 +1,18 @@
+<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav">
+        <li class="nav-item active">
+            <a class="nav-link" href="{% url 'main:main' %}">首頁 <span class="sr-only">(current)</span></a>
+        </li>
+        
+        {% if user.is_authenticated %}
+        {{menustr|safe}}
+		
+        <li class="nav-item active"><a class="nav-link" href="{% url 'account:logout' %}">登出&nbsp;({{ user.fullName }})</a></li>
+        {% else %}
+        <li class="nav-item active"><a class="nav-link" href="{% url 'account:login' %}">登 入</a></li>
+        {% endif %}
+    </ul>
+</div>

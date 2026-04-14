@@ -1,0 +1,139 @@
+{% extends 'main/base.html' %}
+{% block title %}-KV0002{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">KV0002-生產入庫</a>{% endblock %}
+{% block content %}
+<div class="row justify-content-md-center hidden-print">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header  bg-info text-white">
+                <h5 class="card-title">
+                    查詢條件
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-3">
+                        工單開工日：
+                    </div>
+                    <div class="col-9">
+                        <div class="input-group">
+                            <div class="input-group date" id="datetimepicker" data-target-input="nearest">
+                                <input type="text" class="form-control datetimepicker-input" data-target="#datetimepicker" id="date"/>
+                                <div id="dateform" class="input-group-append" data-target="#datetimepicker" data-toggle="datetimepicker">
+                                    <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        　營運中心：
+                    </div>
+                    <div class="col-md-9">
+                        <select class="form-control" id="sel1">
+                            <option value="" selected="selected">請選擇</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        　工單編號：
+                    </div>
+                    <div class="col-md-9">
+                        <div class="input-group">
+                            <input class="form-control" type="text" id="workOrder" placeholder="輸入工單編號" aria-describedby="workOrderbtn">
+                            <div class="input-group-append">
+                                <button class="btn btn-outline-secondary" type="button" id="workOrderbtn" data-toggle="modal" data-target="#exampleModal">
+                                    <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <input class="form-control" type="text" id="workOrderBom" hidden>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3"></div>
+                    <div class="col-md-9">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="" id="check1" >
+                            <label class="form-check-label" for="check1">
+                                預代資料
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="text-right">
+                    <button type="button" class="btn btn-success" id="btn1">查詢</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-header  bg-info text-white">
+                <h5 class="card-title">
+                    認證
+                </h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped table-bordered table-hover table-sm" id="workOrder_Certification"></table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade bd-example-modal-xl" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">工單編號明細(點2下取回工單)</h5>
+      </div>
+      <div class="modal-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-hover table-sm" id="workOrder_data"></table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-info text-white">
+        入庫資料 <input name="msg" id="msg" value="message">
+    </div>
+    <div class="card-body">
+        <table class="table table-striped table-bordered table-hover table-sm" id="workOrder_bom"></table>
+    </div>
+</div>
+
+<!--資料功能按鈕-->
+<div id="toolbar" class="btn-group">
+    <button id="btn_ShipTrue" type="button" class="btn btn-outline-secondary" onclick="enterWarehouse();">
+        <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>入庫確認
+    </button>
+</div>
+
+<!-- 等待資料處理完成 -->
+<div class="modal fade" id="loadingWait" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="false" data-keyboard="false">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        資料處理中...
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}
+{% block js %}
+<script src="{% static 'KV0002/js/main.js' %}?version=3"></script>
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends 'main/base.html' %}
+{% block title %}-M0007{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">M0007-產出計算</a>{% endblock %}
+{% block content %}
+<div class="row justify-content-md-center d-print-none">
+    <div class="col-md-11">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+			</div>
+			<div class="card-body">
+                <div class="row">
+				<div class="col-md-1-5">
+                        生產日期
+                </div>
+				<div class="col-md-2">
+                        <div class="input-group" id="datetimepicker" data-target-input="nearest">
+                            <input type="text" class="form-control datetimepicker-input" data-target="#datetimepicker" id="date"/>
+                            <div class="input-group-append" data-target="#datetimepicker" data-toggle="datetimepicker">
+                              <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                            </div>
+                        </div>
+                    </div>
+					<div class="col-md-1-5">
+                        認識:
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-control" id="Cerf">
+                            <option value="TAP" selected="selected">TAP</option>
+							<option value="CT" >CasTAP</option>
+							<option value="CN" >Cas</option>
+							<option value="NT" >nonTAP</option>
+							
+                        </select>
+                    </div>
+					<div class="col-md-1-5">
+                        產出地:
+					</div>
+					<div class="col-md-2">
+					<select class="form-control" id="Beh">
+					<option value="A40567" selected="selected">鹽水</option>
+					<option value="C20003" >東峰</option>
+					<option value="C10167" >大成</option>
+                    </select>
+                    </div>
+					<div class="text-right">
+                    <button type="button" class="btn btn-success" id="btn1">取參數</button>
+					</div>
+                </div>
+					
+
+</div>
+            
+        </div>
+    </div>
+</div>
+<div class="card-body">
+<div class="row">
+<table>
+<tr>
+<th style="border: 1px solid #dddddd;text-align: center;padding: 8px;"></th>
+<th style="border: 1px solid #dddddd;text-align: center; width: 1px; " data-field="Kg-165"><div class="th-inner ">1.65Kg</div><div class="fht-cell"></div></th>
+<th style="border: 1px solid #dddddd;text-align: center; width: 1px; " data-field="Kg-170"><div class="th-inner ">1.70Kg</div><div class="fht-cell"></div></th>
+<th style="border: 1px solid #dddddd;text-align: center; width: 1px; " data-field="Kg-175"><div class="th-inner ">1.75Kg</div><div class="fht-cell"></div></th>
+<th style="border: 1px solid #dddddd;text-align: center; width: 1px; " data-field="Kg-180"><div class="th-inner ">1.80Kg</div><div class="fht-cell"></div></th>
+<th style="border: 1px solid #dddddd;text-align: center; width: 1px; " data-field="Kg-185"><div class="th-inner ">1.85Kg</div><div class="fht-cell"></div></th>
+<th style="border: 1px solid #dddddd;text-align: center; width: 1px; " data-field="Kg-190"><div class="th-inner ">1.90Kg</div><div class="fht-cell"></div></th>
+<th style="border: 1px solid #dddddd;text-align: center; width: 1px; " data-field="Kg-195"><div class="th-inner ">1.95Kg</div><div class="fht-cell"></div></th>
+<th style="border: 1px solid #dddddd;text-align: center; width: 1px; " data-field="Kg-200"><div class="th-inner ">2.00Kg</div><div class="fht-cell"></div></th>
+<th style="border: 1px solid #dddddd;text-align: center; width: 1px; " data-field="Kg-205"><div class="th-inner ">2.05Kg</div><div class="fht-cell"></div></th>
+<th style="border: 1px solid #dddddd;text-align: center; width: 1px; " data-field="Kg-210"><div class="th-inner ">2.10Kg</div><div class="fht-cell"></div></th>
+<th style="border: 1px solid #dddddd;text-align: center; width: 1px; " data-field="Kg-215"><div class="th-inner ">2.15Kg</div><div class="fht-cell"></div></th>
+<th style="border: 1px solid #dddddd;text-align: center; width: 1px; " data-field="Kg-220"><div class="th-inner ">2.20Kg</div><div class="fht-cell"></div></th>
+<th style="border: 1px solid #dddddd;text-align: center; width: 1px; " data-field="Kg-225"><div class="th-inner ">2.25Kg</div><div class="fht-cell"></div></th>
+<th style="border: 1px solid #dddddd;text-align: center; width: 1px; " data-field="Kg-230"><div class="th-inner ">2.30Kg</div><div class="fht-cell"></div></th>
+<th style="border: 1px solid #dddddd;text-align: center; width: 1px; " data-field="Kg-235"><div class="th-inner ">2.35Kg</div><div class="fht-cell"></div></th>
+<th style="border: 1px solid #dddddd;text-align: center; width: 1px; " data-field="Kg-240"><div class="th-inner ">2.40Kg</div><div class="fht-cell"></div></th>
+</tr>
+<tr>
+<td style="border: 1px solid #dddddd;text-align: center; width: 40px; ">車數</td>
+<td style="border: 1px solid #dddddd;text-align: center; width: 1px; "><input style="width: 80px;" class="lotno-input" id="Kg-165" type="text" onchange="changeval(this,'Kg-165')" value="0"></td>
+<td style="border: 1px solid #dddddd;text-align: center; width: 1px; "><input style="width: 80px;" class="lotno-input" id="Kg-170" type="text" onchange="changeval(this,'Kg-170')" value="0"></td>
+<td style="border: 1px solid #dddddd;text-align: center; width: 1px; "><input style="width: 80px;" class="lotno-input" id="Kg-175" type="text" onchange="changeval(this,'Kg-175')" value="0"></td>
+<td style="border: 1px solid #dddddd;text-align: center; width: 1px; "><input style="width: 80px;" class="lotno-input" id="Kg-180" type="text" onchange="changeval(this,'Kg-180')" value="0"></td>
+<td style="border: 1px solid #dddddd;text-align: center; width: 1px; "><input style="width: 80px;" class="lotno-input" id="Kg-185" type="text" onchange="changeval(this,'Kg-185')" value="0"></td>
+<td style="border: 1px solid #dddddd;text-align: center; width: 1px; "><input style="width: 80px;" class="lotno-input" id="Kg-190" type="text" onchange="changeval(this,'Kg-190')" value="0"></td>
+<td style="border: 1px solid #dddddd;text-align: center; width: 1px; "><input style="width: 80px;" class="lotno-input" id="Kg-195" type="text" onchange="changeval(this,'Kg-195')" value="0"></td>
+<td style="border: 1px solid #dddddd;text-align: center; width: 1px; "><input style="width: 80px;" class="lotno-input" id="Kg-200" type="text" onchange="changeval(this,'Kg-200')" value="0"></td>
+<td style="border: 1px solid #dddddd;text-align: center; width: 1px; "><input style="width: 80px;" class="lotno-input" id="Kg-205" type="text" onchange="changeval(this,'Kg-205')" value="0"></td>
+<td style="border: 1px solid #dddddd;text-align: center; width: 1px; "><input style="width: 80px;" class="lotno-input" id="Kg-210" type="text" onchange="changeval(this,'Kg-210')" value="0"></td>
+<td style="border: 1px solid #dddddd;text-align: center; width: 1px; "><input style="width: 80px;" class="lotno-input" id="Kg-215" type="text" onchange="changeval(this,'Kg-215')" value="0"></td>
+<td style="border: 1px solid #dddddd;text-align: center; width: 1px; "><input style="width: 80px;" class="lotno-input" id="Kg-220" type="text" onchange="changeval(this,'Kg-220')" value="0"></td>
+<td style="border: 1px solid #dddddd;text-align: center; width: 1px; "><input style="width: 80px;" class="lotno-input" id="Kg-225" type="text" onchange="changeval(this,'Kg-225')" value="0"></td>
+<td style="border: 1px solid #dddddd;text-align: center; width: 1px; "><input style="width: 80px;" class="lotno-input" id="Kg-230" type="text" onchange="changeval(this,'Kg-230')" value="0"></td>
+<td style="border: 1px solid #dddddd;text-align: center; width: 1px; "><input style="width: 80px;" class="lotno-input" id="Kg-235" type="text" onchange="changeval(this,'Kg-235')" value="0"></td>
+<td style="border: 1px solid #dddddd;text-align: center; width: 1px; "><input style="width: 80px;" class="lotno-input" id="Kg-240" type="text" onchange="changeval(this,'Kg-240')" value="0"></td>
+
+</tr>
+</table>
+</div>		   
+</div>	
+<!--資料功能按鈕-->
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="panel-title">拉單資料</h5>
+            </div>
+            <div class="card-body">
+				<div id="btnGroup01" class="input-group">
+					<div id="btnGroup01" class="input-group">
+                    <button id="btn_ShipTrue" type="button" class="btn btn-outline-secondary" onclick="SaveData();">
+					<span class="glyphicon glyphicon-ok" aria-hidden="true"></span>儲存
+						</button>
+						<button id="btn_ShipTrue" type="button" class="btn btn-outline-secondary" onclick="RefreshData();">
+							<span class="glyphicon glyphicon-ok" aria-hidden="true"></span>計算產出
+						</button>
+						<button id="btn_ShipTrue" type="button" class="btn btn-outline-secondary" onclick="download();">
+						<span class="glyphicon glyphicon-search" aria-hidden="true"></span>ToExcel
+					</button>
+					</div>
+				<div>
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover table-sm text-nowrap"
+                           id="produceData"
+                           data-show-multi-sort="true"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'M0007/js/main.js' %}?version=3"></script>
+{% endblock %}

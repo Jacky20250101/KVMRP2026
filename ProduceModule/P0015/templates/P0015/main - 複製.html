@@ -1,0 +1,108 @@
+{% extends 'main/base.html' %}
+{% block title %}-P0009{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">P0009-付款查詢</a>{% endblock %}
+{% block content %}
+
+<div class="row justify-content-md-center hidden-print">
+    <div class="col-md-11">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                    查詢條件
+            </div>
+            <div class="card-body">
+                <div class="container">
+				<div class="row">
+					<div class="col-md-1-5">付款日期起:</div>
+                    <div class="col-md-3">
+                       <div class="input-group" id="datetimepicker" data-target-input="nearest">
+                            <input type="text" class="form-control datetimepicker-input" data-target="#datetimepicker" id="date"/>
+                            <div class="input-group-append" data-target="#datetimepicker" data-toggle="datetimepicker">
+                              <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                            </div>
+                        </div>
+                    </div>迄
+					<div class="col-md-3">
+                        <div class="input-group" id="edatepicker" data-target-input="nearest">
+							<input type="text" class="form-control datetimepicker-input" data-target="#edatepicker" id="edate"/>
+							<div class="input-group-append" data-target="#edatepicker" data-toggle="datetimepicker">
+								<div class="input-group-text"><i class="fa fa-calendar"></i></div>
+							</div>
+						</div>
+                    </div>
+					<div class="col-md-1-5">營運中心:</div>
+                    <div class="col-md-3">
+					
+                        <select class="form-control" id="sel1">
+                            <option value="" selected="selected">請選擇</option>
+                        </select>
+						</div>
+                    
+					<div class="text-right">
+                    <button type="button" class="btn btn-success" id="btn1">查詢</button>
+                </div>
+                </div>
+				</div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                揀貨資料
+            </div>
+			
+            <div class="card-body">
+                <div class="table-responsive">
+				
+					<table class="table table-striped table-bordered table-hover table-sm text-nowrap"
+                           id="PickDate"
+                           data-show-multi-sort="true">
+                    </table>
+					
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--明細-->
+<div class="modal" id="PickDate_sModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">明細</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+          <div class="table-responsive">
+              <table class="table table-striped table-bordered table-hover table-sm" data-maintain-meta-data="true" id="PickDate_s"></table>
+          </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="waitdata" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        等待資料處理
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script src="{% static 'P0009/js/main.js' %}"></script>
+{% endblock %}

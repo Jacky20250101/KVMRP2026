@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="manifest" href="{% static 'main/js/manifest.json'%}">
+    <link rel="icon" href="{% static 'main/img/favicon.ico' %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static 'main/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/bootstrap-submenu.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/all.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/bootstrap-table.min.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/glyphicon.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/tempusdominus-bootstrap-4.min.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/jquery.resizableColumns.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+    <title>WMS{% block title %}{% endblock %}</title>
+    {% block css %}{% endblock %}
+</head>
+<body>
+    <div>
+    <div id="contain" class="container-fluid">
+        <nav class="navbar sticky-top navbar-expand-lg navbar-dark bg-dark bg-light">
+            {% block brand %}{% endblock %}
+            {% include 'main/menu.html' %}
+
+        </nav>
+        {% for message in messages %}
+            {% if message.tags == 'error' %}
+            <div class="alert alert-danger" role="alert">{{ message }}</div>
+            {% else %}
+            <div class="alert alert-success" role="alert">{{ message }}</div>
+            {% endif %}
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </div>
+    </div>
+    <script src="{% static 'main/js/jquery-3.4.1.min.js' %}"></script>
+    <script src="{% static 'main/js/global.js' %}"></script>
+    <script src="{% static 'main/js/popper.min.js' %}"></script>
+    <script src="{% static 'main/js/math.js' %}"></script>
+    <script src="{% static 'main/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'main/js/bootstrap-submenu.js' %}" defer></script>
+    <script src="{% static 'main/js/moment-with-locales.js' %}"></script>
+    <script src="{% static 'main/js/bootstrap-table.min.js' %}"></script>
+    <script src="{% static 'main/js/bootstrap-table-zh-TW.min.js' %}"></script>
+    <script src="{% static 'main/js/tempusdominus-bootstrap-4.min.js' %}"></script>
+    <script src="{% static 'main/js/bootstrap-table-multiple-sort.js' %}"></script>
+    <!--多排序-->
+    <script src="{% static 'main/js/jquery.resizableColumns.min.js' %}"></script>
+    <script src="{% static 'main/js/bootstrap-table-resizable.min.js' %}"></script>
+    <!--多排序-->
+    <!--PDF轉換-->
+    <script src="{% static 'main/js/jspdf.min.js' %}"></script>
+    <script src="{% static 'main/js/jspdf.plugin.autotable.js' %}"></script>
+    <!--PDF轉換-->
+    <!--資料匯出-->
+    <script src="{% static 'main/js/tableExport.min.js' %}"></script>
+    <script src="{% static 'main/js/bootstrap-table-export.min.js' %}"></script>
+    <!--資料匯出-->
+    <script>
+
+		$.ajaxSetup({
+			beforeSend: function(xhr, settings) {
+				xhr.setRequestHeader("X-CSRFToken", '{{ csrf_token }}');  // 正確設定 CSRF Token
+			}
+		});
+
+    </script>
+    {% block js %}{% endblock %}
+</body>
+</html>

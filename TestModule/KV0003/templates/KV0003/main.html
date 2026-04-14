@@ -1,0 +1,58 @@
+{% extends 'main/base.html' %}
+{% block title %}-KV0003{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">KV0003-壓力測試</a>{% endblock %}
+{% block content %}
+<div class="row justify-content-md-center d-print-none">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <div class=card-title">
+                    查詢條件
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        生產日期：
+                    </div>
+                    <div class="col-md-9">
+                        <div class="input-group" id="datetimepicker" data-target-input="nearest">
+                            <input type="text" class="form-control datetimepicker-input" data-target="#datetimepicker" id="date"/>
+                            <div class="input-group-append" data-target="#datetimepicker" data-toggle="datetimepicker">
+                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="text-right">
+                    <button type="button" class="btn btn-success" id="btn1">查詢</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-info text-white">條碼資料</div>
+    <div class="card-body">
+        <table class="table table-striped table-bordered table-hover table-sm" id="workOrder_bom"></table>
+    </div>
+</div>
+
+
+<div id="toolbar" class="btn-group d-print-none">
+    <button id="btn_ShipTrue" type="button" class="btn btn-outline-secondary" onclick="enterdata();">
+        <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>確認
+    </button>
+    <button id="btn_print" type="button" class="btn btn-outline-secondary" onclick="myFunction()">
+        <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
+    </button>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'KV0003/js/main.js' %}"></script>
+{% endblock %}

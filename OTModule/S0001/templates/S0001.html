@@ -1,0 +1,186 @@
+{% extends 'main/base.html' %}
+{% block title %}-S0001{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">S0001-報價單</a>{% endblock %}
+{% block content %}
+<style>
+#ll01 {
+    background-color: #B0C4DE;
+}
+#ll02 {
+    background-color: #B0C4DE;
+}
+
+#ll03 {
+    background-color: #B0C4DE;
+}
+
+#ShipData {
+	width: 85%;
+}
+#PickData {
+	width: 85%;
+}
+</style>
+<div class="row justify-content-md-center hidden-print">
+    <div class="col-md-11">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+			</div>
+            <div class="card-body">
+			<div class="row">
+                <div class="col-md-1-5">
+                        <label>報價日期 起</label>
+				</div>
+				<div class="col-md-3">
+					<div class="input-group" id="datetimepicker" data-target-input="nearest">
+						<input type="text" class="form-control datetimepicker-input" data-target="#datetimepicker" id="date"/>
+						<div class="input-group-append" data-target="#datetimepicker" data-toggle="datetimepicker">
+						  <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+						</div>
+					</div>
+				</div>
+                <div class="col-md-1-5">
+                <label>迄</label>
+                </div>
+                <div class="col-md-3">
+                    <div class="input-group" id="datetimepicker_end" data-target-input="nearest">
+                        <input type="text" class="form-control datetimepicker-input" data-target="#datetimepicker_end" id="date_end"/>
+                        <div class="input-group-append" data-target="#datetimepicker_end" data-toggle="datetimepicker">
+                          <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                        </div>
+                    </div>
+                </div>
+				<div class="text-right">
+                    <button type="button" class="btn btn-success" id="btn1">查詢</button>
+					<button type="button" class="btn btn-success" id="btn2">報表</button>
+					<button type="button" class="btn btn-success" id="btn3">ReportLab</button>
+					
+                </div>
+            </div>
+            
+			</div>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-md-center">
+    <div class="col">
+        <div class="card">
+            <ul class="nav nav-tabs" id="myTabs">
+				<li class="nav-item" id="ll01">
+					<a class="nav-link active" id="tab1-tab" data-bs-toggle="tab" href="#tab1">揀貨資料</a>
+				</li>
+				<li class="nav-item" id="ll02">
+					<a class="nav-link" id="tab2-tab" data-bs-toggle="tab" href="#tab2">配貨統計</a>
+				</li>
+				<li class="nav-item" id="ll03">
+					<a class="nav-link" id="tab3-tab" data-bs-toggle="tab" href="#tab3">配貨統計by出貨日</a>
+				</li>
+			</ul>
+			<div class="tab-content mt-2">
+			<div class="tab-pane fade show active" id="tab1">
+            <div class="card-body">
+                <div id="btnGroup01" class="btn-group">
+                    <button id="btn01" type="button" class="btn btn-outline-secondary" onclick="pickOk();">
+                        <span class="glyphicon glyphicon-ok" aria-hidden="true">確認</span>
+                    </button>
+
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover table-sm text-nowrap"
+                           data-show-multi-sort="true"
+                           data-maintain-meta-data="true"
+                           data-detail-view="true"
+                           data-detail-formatter="detailFormatter"
+                           id="PickDate"></table>
+                </div>
+            </div>
+			</div>
+			<div class="tab-pane fade" id="tab2">
+				<div class="card-body">
+				<div class="table-responsive">
+						<table class="table table-striped table-bordered table-hover table-sm text-nowrap"
+							   id="PickData"
+							   data-show-multi-sort="true">
+						</table>
+						
+					</div>
+				</div>
+			</div>
+			<div class="tab-pane fade" id="tab3">
+				<div class="card-body">
+				<div class="table-responsive">
+						<table class="table table-striped table-bordered table-hover table-sm text-nowrap"
+							   id="ShipData"
+							   data-show-multi-sort="true">
+						</table>
+						
+					</div>
+				</div>
+			</div>
+			</div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">零散調撥作業</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+          <div class="container-fluid">
+              <div class="row justify-content-md-center">
+                  <div class="col-md-6">
+                      <div class="card">
+                          <div class="card-header bg-info text-white">
+                              <h5 class="card-title">
+                                  資料設定
+                              </h5>
+                          </div>
+                      </div>
+                      <div class="card-body">
+                          <div class="row">
+                              <div class="col-md-3">
+                                  到達地:
+                              </div>
+                              <div class="col-md-9">
+                                  <input class="form-control rounded-right" type="text"  placeholder="輸入到達地編號" required>
+                              </div>
+                          </div>
+                          <div class="row">
+                              <form>
+                                  <div class="form-group">
+                                      <label>Name</label>
+                                      <input type="text" class="form-control is-invalid" required />
+                                      <div class="invalid-feedback">這是一個invalid-feedback</div>
+                                  </div>
+                              </form>
+                          </div>
+                      </div>
+                      <div class="card-footer">
+
+                      </div>
+                  </div>
+              </div>
+
+          </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+        <button type="button" class="btn btn-primary">確認</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'S0001.js' %}?version=4"></script>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'main/base.html' %}
+{% block title %}-S0002{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">S0002-TT出貨明細表</a>{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="card-title">TT出貨明細表</h5>
+            </div>
+            <div class="card-body">
+                <div class="embed-responsive embed-responsive-4by3">
+                    <iframe class="embed-responsive-item" src="http://DB.chiffon.local/ReportServer/Pages/ReportViewer.aspx?%2fKV%2f%e7%84%a1%e8%a8%82%e5%96%ae%e6%92%bf%e8%b2%a8%e6%98%8e%e7%b4%b0%e8%a1%a8_%e8%aa%bf%e6%92%a5&rs:Embed=true" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

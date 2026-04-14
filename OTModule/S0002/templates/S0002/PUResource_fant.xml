@@ -1,0 +1,1146 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--==============================common-->
+  <data name="fpage">
+    <value>第一頁</value>
+  </data>
+  <data name="ppage">
+    <value>上一頁</value>
+  </data>
+  <data name="npage">
+    <value>下一頁</value>
+  </data>
+  <data name="lastpage">
+    <value>最後頁</value>
+  </data>
+  <data name="gopage">
+    <value>跳至</value>
+  </data>
+  <data name="page">
+    <value>頁</value>
+  </data>
+  <data name="insertitem">
+    <value>插入</value>
+  </data>
+  <data name="additem">
+    <value>新增</value>
+  </data>
+  <data name="delitem">
+    <value>刪除</value>
+  </data>
+  <data name="btsave">
+    <value>保存</value>
+  </data>
+  <data name="editbt">
+    <value>修改</value>
+  </data>
+  <data name="closebt">
+    <value>關閉</value>
+  </data>
+  <data name="cprint">
+    <value>列印</value>
+  </data>
+  <!--================================end-->
+  <data name="apureqStr">
+    <value>請購單</value>
+  </data>
+  <data name="apupudata">
+    <value>採購單資料</value>
+  </data>
+  <data name="apupuinfo">
+    <value>採購單明細</value>
+  </data>
+  <!--apupuremark-->
+  <data name="noteitem">
+    <value>備註事項</value>
+  </data>
+  <data name="apureqdata">
+    <value>請購單資料</value>
+  </data>
+  <!--================================apureqno\apureqno1\apupuno\apupuno1\apupuno3\apuReqNo-->
+  <data name="billno">
+    <value>單據號碼</value>
+  </data>
+  <!--===============================undertakedate\undertakedate1-->
+  <data name="dodt">
+    <value>承辦日期</value>
+  </data>
+  <!--apubefhanddt-->
+  <data name="duedt">
+    <value>預交日期</value>
+  </data>
+  <!--=============================apupurveyor\apupurveyor1-->
+  <data name="doby">
+    <value>承辦人</value>
+  </data>
+  <data name="billnotitle">
+    <value>可由系統自動產生</value>
+  </data>
+  <!--===============================apucredenceno\apucredenceno1\fromref-->
+  <data name="certicode">
+    <value>憑證號碼</value>
+  </data>
+  <!--==============================apureqdept1-->
+  <data name="apureqdept">
+    <value>請購部門</value>
+  </data>
+  <!--apugivefacturer-->
+  <data name="shiptono">
+    <value>送達廠商</value>
+  </data>
+  <!--apugiveadress-->
+  <data name="shipaddr">
+    <value>送達地址</value>
+  </data>
+  <!--apuremarkfirst-->
+  <data name="remark">
+    <value>備註1</value>
+  </data>
+  <!--<data name="apuCostOrCur">
+		<value>幣別/匯率</value>
+	</data>
+	<data name="apuTaxOrLtax">
+		<value>稅別/稅率</value>
+	</data>
+	<data name="apulosum">
+		<value>原幣小計</value>
+	</data>
+	<data name="apulosum1">
+		<value>原幣小計</value>
+	</data>	
+	<data name="apulpsum">
+		<value>本位幣小計</value>
+	</data>
+	<data name="apulpsum1">
+		<value>本位幣小計</value>
+	</data>	
+	<data name="apulotax">
+		<value>原幣稅金</value>
+	</data>
+	<data name="apulptax">
+		<value>本位幣稅金</value>
+	</data>
+	<data name="apulotot">
+		<value>原幣總計</value>
+	</data>
+	<data name="apulptot">
+		<value>本位幣總計</value>
+	</data>-->
+  <data name="curcode">
+    <value>幣別</value>
+  </data>
+  <data name="excrate">
+    <value>匯率</value>
+  </data>
+  <data name="taxtype">
+    <value>稅別</value>
+  </data>
+  <data name="taxrate">
+    <value>稅率</value>
+  </data>
+  <data name="osum">
+    <value>原幣小計</value>
+  </data>
+  <data name="psum">
+    <value>本位幣小計</value>
+  </data>
+  <data name="otax">
+    <value>原幣稅金</value>
+  </data>
+  <data name="ptax">
+    <value>本位幣稅金</value>
+  </data>
+  <data name="otot">
+    <value>原幣合計</value>
+  </data>
+  <data name="ptot">
+    <value>本位幣合計</value>
+  </data>
+  <data name="ptaxchg">
+    <value>本位幣稅金調整</value>
+  </data>
+  <!--<data name="apulotaxchg">
+		<value>原幣調整</value>
+	</data>
+	<data name="apulptaxchg">
+		<value>本位幣調整</value>
+	</data>-->
+  <data name="otaxadjust">
+    <value>原幣調整 </value>
+  </data>
+  <data name="ptaxadjust">
+    <value>本位幣調整 </value>
+  </data>
+  <data name="sortbymateriel">
+    <value>以物料編碼重新排序</value>
+  </data>
+  <data name="apuChangeToQuot">
+    <value>轉報價單</value>
+  </data>
+  <data name="apuChangeToPu">
+    <value>轉採購單</value>
+  </data>
+  <data name="apuChangeToFee">
+    <value>轉費用驗收單</value>
+  </data>
+  <data name="apuaccno">
+    <value>供應商代碼</value>
+  </data>
+  <data name="note">
+    <value>附註</value>
+  </data>
+  <data name="apureqListStr">
+    <value>請購單</value>
+  </data>
+  <data name="createby">
+    <value>製單人</value>
+  </data>
+  <data name="lasteditby">
+    <value>最後修改人</value>
+  </data>
+  <data name="workstate">
+    <value>作業狀態</value>
+  </data>
+  <data name="dook">
+    <value>流程完成</value>
+  </data>
+  <data name="erej">
+    <value>人拒絕執行</value>
+  </data>
+  <data name="eok">
+    <value>執行完畢</value>
+  </data>
+  <data name="drej">
+    <value>人拒絕核准</value>
+  </data>
+  <data name="dok">
+    <value>核准完畢</value>
+  </data>
+  <data name="crej">
+    <value>人拒絕審核</value>
+  </data>
+  <data name="cok">
+    <value>審核完畢</value>
+  </data>
+  <data name="brej">
+    <value>人拒絕會簽</value>
+  </data>
+  <data name="bok">
+    <value>會簽完畢</value>
+  </data>
+  <data name="creatref">
+    <value>製單</value>
+  </data>
+  <data name="apuquotStr">
+    <value>報價單作業</value>
+  </data>
+  <data name="apuquotdata">
+    <value>報價單資料</value>
+  </data>
+  <data name="apuquotinfo">
+    <value>報價單明細</value>
+  </data>
+  <!--<data name="apuquotremark">
+	<value>備註事項</value>
+  </data>-->
+  <data name="odquotno">
+    <value>報價單號</value>
+  </data>
+  <data name="apureqno">
+    <value>請購單號</value>
+  </data>
+  <data name="apdreqmatno">
+    <value>需求單號</value>
+  </data>
+
+  <data name="partmoreselect">
+    <value>物料檔多選</value>
+  </data>
+  <data name="dofinish">
+    <value>結案</value>
+  </data>
+  <data name="undofinish">
+    <value>取消結案</value>
+  </data>
+  <!--facturername-->
+  <data name="vendname">
+    <value>廠商名稱</value>
+  </data>
+  <data name="vendshortname">
+    <value>廠商簡稱</value>
+  </data>
+  <data name="apuquto">
+    <value>報價單</value>
+  </data>
+  <data name="apupuStr">
+    <value>採購單作業</value>
+  </data>
+  <data name="apupu">
+    <value>採購單</value>
+  </data>
+  <data name="apupulist">
+    <value>採購單列表</value>
+  </data>
+  <!--materielno-->
+  <data name="materialcode">
+    <value>物料編碼</value>
+  </data>
+  <!--materielname-->
+  <data name="materialname">
+    <value>物料名稱</value>
+  </data>
+  <!--number-->
+  <data name="qty">
+    <value>數量</value>
+  </data>
+  <data name="unit">
+    <value>單位</value>
+  </data>
+  <data name="unitrate">
+    <value>換算率</value>
+  </data>
+  <!--unitprice-->
+  <data name="oprice">
+    <value>單價</value>
+  </data>
+  <!--摺扣\convert-->
+  <data name="salerate">
+    <value>折數</value>
+  </data>
+  <data name="opricesale">
+    <value>單價折扣</value>
+  </data>
+  <!--handlenddate-->
+  <data name="senddt">
+    <value>交貨日</value>
+  </data>
+  <!--specs-->
+  <data name="sizes">
+    <value>規格</value>
+  </data>
+  <data name="taxprice">
+    <value>含稅單價</value>
+  </data>
+  <data name="batno">
+    <value>排程單號</value>
+  </data>
+  <data name="tovendname">
+    <value>送達廠名</value>
+  </data>
+  <data name="docfile">
+    <value>圖檔說明</value>
+  </data>
+  <data name="sendqty">
+    <value>已交數量</value>
+  </data>
+  <data name="pusendqtyitem">
+    <value>採購單已交量明細檔</value>
+  </data>
+  <!--part-->
+  <data name="ppartno">
+    <value>上一階產品</value>
+  </data>
+  <data name="lopricepos">
+    <value>雙擊左鍵查看歷史單價,壓右鍵顯示廠商報價</value>
+  </data>
+  <data name="lsendqtypos">
+    <value>雙擊左鍵查看進貨情況</value>
+  </data>
+  <data name="tovendname">
+    <value>送達廠名</value>
+  </data>
+  <data name="quotlistbypd">
+    <value>產品別廠商報價</value>
+  </data>
+  <data name="parttype">
+    <value>產品類別</value>
+  </data>
+  <data name="quotdt">
+    <value>報價日期</value>
+  </data>
+  <data name="from">
+    <value>從</value>
+  </data>
+  <data name="to">
+    <value>到</value>
+  </data>
+  <!--frompart-->
+  <data name="partno">
+    <value>產品代碼</value>
+  </data>
+  <data name="partdesc">
+    <value>產品名稱</value>
+  </data>
+  <!--apufactureno-->
+  <data name="vendno">
+    <value>廠商代碼</value>
+  </data>
+  <data name="search">
+    <value>查詢</value>
+  </data>
+  <data name="cleanall">
+    <value>清空</value>
+  </data>
+  <data name="message">
+    <value>請稍候，正在處理中</value>
+  </data>
+  <data name="quotlistbyvend">
+    <value>廠商別產品報價</value>
+  </data>
+  <data name="purdelayserarch">
+    <value>採購遲交比率表</value>
+  </data>
+  <data name="printformat">
+    <value>排印格式</value>
+  </data>
+  <data name="datetype">
+    <value>日期別</value>
+  </data>
+  <data name="parttypeno">
+    <value>產品別</value>
+  </data>
+  <data name="vendtype">
+    <value>廠商別</value>
+  </data>
+  <!--<data name="handlenddate">
+	<value>交貨日</value>
+  </data>-->
+  <data name="orderdate">
+    <value>訂單日期</value>
+  </data>
+  <data name="sumpricelist">
+    <value>採購價年度分析表</value>
+  </data>
+  <data name="sumpricetype">
+    <value>選擇採購價年度分析表的類型</value>
+  </data>
+  <!--month-->
+  <data name="bymonth">
+    <value>按月份來分析</value>
+  </data>
+  <!--quarter-->
+  <data name="byquarter">
+    <value>按季度來分析</value>
+  </data>
+  <!--year-->
+  <data name="byyear">
+    <value>按年度來分析</value>
+  </data>
+  <!--apudate-->
+  <data name="date">
+    <value>日期</value>
+  </data>
+  <!--purinsumsearchbypuno-->
+  <data name="puinpartstauts">
+    <value>採購訂單進貨狀況表</value>
+  </data>
+  <data name="odsenddt">
+    <value>訂單交期</value>
+  </data>
+  <data name="fromno">
+    <value>採購訂單</value>
+  </data>
+  <data name="pursumlist">
+    <value>採購統計表</value>
+  </data>
+  <data name="handlendsel">
+    <value>交貨選擇</value>
+  </data>
+  <data name="all">
+    <value>全部</value>
+  </data>
+  <data name="nothand">
+    <value>未交完</value>
+  </data>
+  <data name="alreadyhand">
+    <value>已交完</value>
+  </data>
+  <data name="printselect">
+    <value>列印選擇</value>
+  </data>
+  <data name="maxitem">
+    <value>大項</value>
+  </data>
+  <data name="miditem">
+    <value>中項</value>
+  </data>
+  <data name="minitem">
+    <value>細項</value>
+  </data>
+  <data name="purdate">
+    <value>採購日期</value>
+  </data>
+  <data name="tomiddleitem">
+    <value>僅細項時有效</value>
+  </data>
+  <data name="tominiitem">
+    <value>僅中項時有效,當選擇流程時,用於同查詢該流程狀態下同廠商/同物料的數量加總</value>
+  </data>
+  <data name="pruindatetype">
+    <value>交期別</value>
+  </data>
+  <data name="part">
+    <value>產品</value>
+  </data>
+  <data name="vend">
+    <value>廠商</value>
+  </data>
+  <data name="speakdate">
+    <value>訂購日</value>
+  </data>
+  <data name="certitype">
+    <value>憑證別</value>
+  </data>
+  <data name="pursumxy">
+    <value>採購效益分析表</value>
+  </data>
+  <!--<data name="apuacc">
+	<value>供應商代碼</value>
+  </data>-->
+  <data name="pureqrptlist">
+    <value>請購單明細報表</value>
+  </data>
+  <data name="reqdate">
+    <value>請購日期</value>
+  </data>
+  <data name="quarter">
+    <value>季度</value>
+  </data>
+  <data name="opartno">
+    <value>原廠編號</value>
+  </data>
+  <!--====================================new==========================-->
+  <!--===========================廠商備記====-->
+  <data name="vendnote">
+    <value>廠商備忘錄</value>
+  </data>
+  <!--==========================廠商買價=====-->
+  <data name="vendprice">
+    <value>廠商購買價</value>
+  </data>
+  <data name="lastrefsh">
+    <value>最後更新</value>
+  </data>
+  <!--==========================廠商物料=====-->
+  <data name="vendmaterial">
+    <value>廠商產品對照表</value>
+  </data>
+  <data name="vendpartno">
+    <value>廠商產品代碼</value>
+  </data>
+  <data name="partcolorno">
+    <value>產品顏色代號</value>
+  </data>
+  <!--==========================廠商代碼變更=====-->
+  <data name="vendnochange">
+    <value>廠商代碼變更</value>
+  </data>
+  <data name="oldvendno">
+    <value>原廠商代碼</value>
+  </data>
+  <data name="newvendno">
+    <value>新廠商代碼</value>
+  </data>
+  <!--==========================EIP傳輸設定=====-->
+  <data name="eipsendset">
+    <value>EIP傳輸設定</value>
+  </data>
+  <data name="searchdtime">
+    <value>查詢期間</value>
+  </data>
+  <data name="searchtype">
+    <value>查詢類型</value>
+  </data>
+  <data name="ipurl">
+    <value>IP地址</value>
+  </data>
+  <data name="refeshtime">
+    <value>更新時間</value>
+  </data>
+  <data name="days">
+    <value>天</value>
+  </data>
+  <data name="per">
+    <value>每</value>
+  </data>
+  <data name="minute">
+    <value>分鐘</value>
+  </data>
+  <!--==========================費用報支單=====-->
+  <data name="feetitle">
+    <value>費用驗收單</value>
+  </data>
+  <data name="volno">
+    <value>帳別</value>
+  </data>
+  <data name="inqty">
+    <value>進貨數量</value>
+  </data>
+  <data name="invdt">
+    <value>請款日期</value>
+  </data>
+  <data name="cpno">
+    <value>傳票單號</value>
+  </data>
+  <data name="fapiao">
+    <value>發票號碼</value>
+  </data>
+  <data name="ifpay">
+    <value>是否付款</value>
+  </data>
+  <data name="nopay">
+    <value>未付款</value>
+  </data>
+  <data name="payed">
+    <value>已付款</value>
+  </data>
+  <data name="year">
+    <value>年</value>
+  </data>
+  <data name="month">
+    <value>月</value>
+  </data>
+  <data name="day">
+    <value>日</value>
+  </data>
+  <data name="baseinfo">
+    <value>基本資料</value>
+  </data>
+  <data name="openrefno">
+    <value>流程完畢後，雙擊發票登錄！</value>
+  </data>
+  <!--==========================採購單重整=====-->
+  <data name="puredo">
+    <value>採購單重整</value>
+  </data>
+  <data name="confirm">
+    <value>確定</value>
+  </data>
+  <!--==========================在途量重整=====-->
+  <data name="onpdredo">
+    <value>在途量重整</value>
+  </data>
+  <data name="items">
+    <value>明細</value>
+  </data>
+  <data name="ordermode">
+    <value>排序方式</value>
+  </data>
+  <data name="forworder">
+    <value>正序</value>
+  </data>
+  <data name="cdescsort">
+    <value>逆序</value>
+  </data>
+  <data name="firstsearch">
+    <value>打頭代碼搜索</value>
+  </data>
+  <data name="query">
+    <value>搜索</value>
+  </data>
+  <data name="totweight">
+    <value>總重量</value>
+  </data>
+  <data name="kgprice">
+    <value>公斤單價</value>
+  </data>
+  <data name="billnofrom">
+    <value>單據來源</value>
+  </data>
+  <data name="pufrom">
+    <value>採購方式</value>
+  </data>
+  <data name="owncountry">
+    <value>國內</value>
+  </data>
+  <data name="foreign">
+    <value>國外</value>
+  </data>
+  <data name="reckondt">
+    <value>結帳日期</value>
+  </data>
+  <data name="cancel">
+    <value>取消</value>
+  </data>
+  <data name="clearall">
+    <value>清空</value>
+  </data>
+  <data name="code">
+    <value>代碼</value>
+  </data>
+  <data name="name">
+    <value>名稱</value>
+  </data>
+  <data name="stocktype">
+    <value>採購類型</value>
+  </data>
+  <data name="classno">
+    <value>等級代碼</value>
+  </data>
+  <data name="classname">
+    <value>等級名稱</value>
+  </data>
+  <data name="vendclass">
+    <value>憑證型式</value>
+  </data>
+  <data name="ifsendEIP">
+    <value>是否傳到EIP</value>
+  </data>
+  <data name="turnbill">
+    <value>轉單</value>
+  </data>
+  <data name="totok">
+    <value>轉單完成</value>
+  </data>
+  <data name="cust">
+    <value>客戶</value>
+  </data>
+  <data name="isprint">
+    <value>已經列印</value>
+  </data>
+  <data name="ifprint">
+    <value>是否回寫採購單列印標誌</value>
+  </data>
+  <data name="yes">
+    <value>是</value>
+  </data>
+  <data name="no">
+    <value>否</value>
+  </data>
+  <data name="apupusearch">
+    <value>採購訂單結案查詢</value>
+  </data>
+  <data name="apumateditbat">
+    <value>採購訂單排程</value>
+  </data>
+  <data name="trademode">
+    <value>貿易條件</value>
+  </data>
+  <data name="paycode">
+    <value>付款條件</value>
+  </data>
+  <data name="branddata">
+    <value>嘜頭資料</value>
+  </data>
+  <data name="facebrand">
+    <value>正嘜資料</value>
+  </data>
+  <data name="sidebrand">
+    <value>側嘜資料</value>
+  </data>
+  <data name="jpgimage">
+    <value>圖片僅限JPG格式</value>
+  </data>
+  <data name="upload">
+    <value>上傳</value>
+  </data>
+  <data name="packnote">
+    <value>內箱明細</value>
+  </data>
+  <data name="Brower">
+    <value>瀏覽</value>
+  </data>
+  <data name="inquiry">
+    <value>詢價單</value>
+  </data>
+  <data name="inquirydept">
+    <value>詢價部門</value>
+  </data>
+  <data name="connectman">
+    <value>聯絡人</value>
+  </data>
+  <data name="packtpno">
+    <value>包裝方式</value>
+  </data>
+  <data name="oldproductno">
+    <value>舊品號</value>
+  </data>
+  <data name="checkbatstatus">
+    <value>檢驗批次修改是否完成</value>
+  </data>
+  <data name="plswait">
+    <value>請稍候，正在處理中......</value>
+  </data>
+  <data name="vendconnectman">
+    <value>廠商聯絡人</value>
+  </data>
+  <data name="compname">
+    <value>公司名稱</value>
+  </data>
+  <data name="iftranin">
+    <value>是否轉入</value>
+  </data>
+  <data name="notranin">
+    <value>未轉入</value>
+  </data>
+  <data name="tranouted">
+    <value>已轉完</value>
+  </data>
+  <data name="sample">
+    <value>樣品</value>
+  </data>
+  <data name="stoped">
+    <value>停用</value>
+  </data>
+  <data name="partshortdesc">
+    <value>產品簡稱</value>
+  </data>
+  <data name="setname">
+    <value>設定名稱</value>
+  </data>
+  <data name="compid">
+    <value>系統</value>
+  </data>
+  <data name="webid">
+    <value>站點</value>
+  </data>
+  <data name="tranrate">
+    <value>單價比率%</value>
+  </data>
+  <data name="PU_PU_TRANSET">
+    <value>採購單分錄設定</value>
+  </data>
+  <data name="vendquotprice">
+    <value>廠商標準購買價</value>
+  </data>
+  <data name="custbuy">
+    <value>購買價資料</value>
+  </data>
+  <data name="setopricelist">
+    <value>單價批次修改</value>
+  </data>
+  <data name="matprice">
+    <value>材料價格預估</value>
+  </data>
+  <data name="typecode">
+    <value>類別代碼</value>
+  </data>
+  <data name="typename">
+    <value>類別名稱</value>
+  </data>
+  <data name="fqty">
+    <value>數量起</value>
+  </data>
+  <data name="tqty">
+    <value>數量迄</value>
+  </data>
+  <data name="openbom">
+    <value>展開</value>
+  </data>
+  <data name="sortno">
+    <value>序號</value>
+  </data>
+  <data name="useqty">
+    <value>用量</value>
+  </data>
+  <data name="routetype">
+    <value>途程類型</value>
+  </data>
+  <data name="baunitdesc">
+    <value>標準單位</value>
+  </data>
+  <data name="puprice">
+    <value>進價(採購)</value>
+  </data>
+  <data name="cpartno">
+    <value>子件代碼</value>
+  </data>
+  <data name="cpartdesc">
+    <value>子件名稱</value>
+  </data>
+  <data name="pubomanalyinfo">
+    <value>採購產品結構分析資料</value>
+  </data>
+  <data name="poprice">
+    <value>預估單價</value>
+  </data>
+  <data name="raise">
+    <value>漲幅</value>
+  </data>
+  <data name="setoprices">
+    <value>雙擊可以修改單價!</value>
+  </data>
+  <data name="cutpu">
+    <value>採購交貨通知計畫</value>
+  </data>
+  <data name="ifonqty">
+    <value>考慮在途</value>
+  </data>
+  <data name="ifdy">
+    <value>考慮代用料</value>
+  </data>
+  <data name="ifcd">
+    <value>是否拆單</value>
+  </data>
+  <data name="refesh">
+    <value>重新過濾</value>
+  </data>
+  <data name="advancedays">
+    <value>前置天數</value>
+  </data>
+  <data name="proddays">
+    <value>製造天數</value>
+  </data>
+  <data name="appreparedays">
+    <value>上線準備天數</value>
+  </data>
+  <data name="dayqty">
+    <value>產能基數</value>
+  </data>
+  <data name="manpbase">
+    <value>人力基數</value>
+  </data>
+  <data name="feebase">
+    <value>費用基數</value>
+  </data>
+  <data name="equbase">
+    <value>設備基數</value>
+  </data>
+  <data name="othsum">
+    <value>其他基數</value>
+  </data>
+  <data name="pdpuvendno">
+    <value>加工/採購廠商</value>
+  </data>
+  <data name="pdpuvendno">
+    <value>加工/採購廠商</value>
+  </data>
+  <data name="partpriceanalyse">
+    <value>產品價格預估分析</value>
+  </data>
+  <data name="vendquot">
+    <value>廠商報價</value>
+  </data>
+  <data name="custquot">
+    <value>客戶報價</value>
+  </data>
+  <data name="salecost">
+    <value>銷售成本</value>
+  </data>
+  <data name="custno">
+    <value>客戶代碼</value>
+  </data>
+  <data name="apuinquirydata">
+    <value>詢價單資料</value>
+  </data>
+  <data name="opriceadd">
+    <value>原單價乘以</value>
+  </data>
+  <data name="tongprice">
+    <value>統一變成</value>
+  </data>
+  <data name="tongpriceadd">
+    <value>統一增加</value>
+  </data>
+  <data name="batchpricemodi">
+    <value>批次單價修改</value>
+  </data>
+  <data name="selectall">
+    <value>全選</value>
+  </data>
+  <data name="invertall">
+    <value>反向</value>
+  </data>
+  <data name="selected">
+    <value>選取</value>
+  </data>
+  <data name="toinquiry">
+    <value>轉詢價單</value>
+  </data>
+  <data name="batorderno">
+    <value>進度排程訂單號</value>
+  </data>
+  <data name="INQUIRYSEARCH">
+    <value>詢價單查詢</value>
+  </data>
+  <data name="selectcpy">
+    <value>採購單拆分</value>
+  </data>
+  <data name="copyitem">
+    <value>複製</value>
+  </data>
+  <data name="apuvendname">
+    <value>供應商名稱</value>
+  </data>
+  <data name="newbillpuno">
+    <value>重新生產拆單後採購單</value>
+  </data>
+  <data name="otnotesearch">
+    <value>暫存拆單採購單</value>
+  </data>
+  <data name="ifzg">
+    <value>過濾非工單採購</value>
+  </data>
+  <data name="pers_no">
+    <value>員工工號</value>
+  </data>
+  <data name="persname">
+    <value>員工姓名</value>
+  </data>
+  <data name="equname">
+    <value>設備名稱</value>
+  </data>
+  <data name="picicount">
+    <value>批次修改次數</value>
+  </data>
+  <data name="picibillno">
+    <value>批次修改單號</value>
+  </data>
+  <data name="totnotenotitle">
+    <value>選定單號,右擊彈出單據內容</value>
+  </data>
+  <data name="bausage">
+    <value>採購分類代碼</value>
+  </data>
+  <data name="epartdesc">
+    <value>英文名稱</value>
+  </data>
+  <data name="ensizes">
+    <value>英文規格</value>
+  </data>
+  <data name="dept">
+    <value>部門代碼</value>
+  </data>
+  <data name="custopartno">
+    <value>客戶編號</value>
+  </data>
+  <data name="odremark">
+    <value>訂單備註</value>
+  </data>
+  
+  <data name="ogetsum">
+    <value>原幣已付款</value>
+  </data>
+  <data name="pgetsum">
+    <value>本位幣已付款</value>
+  </data>
+  <data name="reckonqty">
+    <value>結帳數量</value>
+  </data>
+  <data name="acpara12">
+    <value>銷貨單價小數位</value>
+  </data>
+  <data name="adjustpara11">
+    <value>銷貨單金額重整</value>
+  </data>
+  <data name="GM_BC_OTCHK">
+    <value>銷貨單驗證</value>
+  </data>
+  <data name="GM_SH_OTEXREC">
+    <value>銷貨單暫存檔</value>
+  </data>
+  <data name="GP_PY_ONOUT">
+    <value>依銷貨單過濾應付</value>
+  </data>
+  <data name="gpcanedit">
+    <value>收款沖帳可修改銷貨單</value>
+  </data>
+  <data name="GR_GR_OT">
+    <value>保修銷貨單</value>
+  </data>
+  <data name="ifsendtonote">
+    <value>顯示銷貨單選取出貨通知單</value>
+  </data>
+  <data name="nocrecotsendsum">
+    <value>未審核銷貨單總額</value>
+  </data>
+  <data name="OT_OT_SEND">
+    <value>銷貨單</value>
+  </data>
+  <data name="OT_OT_TRANSET">
+    <value>銷貨單分錄設定</value>
+  </data>
+  <data name="otdoby">
+    <value>銷貨單之承辦</value>
+  </data>
+  <data name="otnotetootsend">
+    <value>出貨通知單轉銷貨單</value>
+  </data>
+  <data name="otsend">
+    <value>銷貨單</value>
+  </data>
+  <data name="otsendinfo">
+    <value>銷貨單資料</value>
+  </data>
+  <data name="otsenditem">
+    <value>銷貨單明細</value>
+  </data>
+  <data name="otsendno">
+    <value>銷貨單號</value>
+  </data>
+  <data name="otsendsearch">
+    <value>銷貨單過濾</value>
+  </data>
+  <data name="otsendtranout">
+    <value>銷貨單轉出</value>
+  </data>
+  <data name="productpara8">
+    <value>銷貨單價及Term’s price不可低於訂單</value>
+  </data>
+  <data name="repsend">
+    <value>保修銷貨單</value>
+  </data>
+  <data name="sendbillno">
+    <value>寄存銷貨單</value>
+  </data>
+  <data name="senditem">
+    <value>寄存銷貨單明細</value>
+  </data>
+  <data name="totsendno">
+    <value>銷貨單號</value>
+  </data>
+  <data name="OT_OT_BACK">
+    <value>銷貨退回\折讓單</value>
+  </data>
+  <data name="otbackno">
+    <value>銷貨退回\折讓單</value>
+  </data>
+  <data name="inbackno">
+    <value>銷貨退回\折讓單</value>
+  </data>
+  <data name="PU_PU_FEE">
+    <value>部門支出單</value>
+  </data>
+  <data name="PU_SK_APUFEEREQSEARCH">
+    <value>部門支出單查詢</value>
+  </data>
+  <data name="pufee">
+    <value>費用驗收單</value>
+  </data>
+  <data name="fee1">
+    <value>廠區</value>
+  </data>
+  <data name="fee2">
+    <value>計劃生產單號</value>
+  </data>
+  <data name="fee3">
+    <value>預留3</value>
+  </data>
+  <data name="fee4">
+    <value>預留4</value>
+  </data>
+  <data name="fee5">
+    <value>預留5</value>
+  </data>
+  <data name="fee6">
+    <value>預留6</value>
+  </data>
+  <data name="fee7">
+    <value>預留7</value>
+  </data>
+  <data name="fee8">
+    <value>預留8</value>
+  </data>
+  <data name="fee9">
+    <value>預留9</value>
+  </data>
+  <data name="fee10">
+    <value>預留10</value>
+  </data>
+  <data name="deptname">
+    <value>部門</value>
+  </data>
+    <data name="equname">
+    <value>設備名稱</value>
+  </data>
+</root>

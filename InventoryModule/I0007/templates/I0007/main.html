@@ -1,0 +1,21 @@
+{% extends 'main/base.html' %}
+{% block title %}-I0007{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">I0007-條碼產品庫存表</a>{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="card-title">條碼產品庫存表</h5>
+            </div>
+            <div class="card-body">
+                <div class="embed-responsive embed-responsive-4by3">
+                    <iframe class="embed-responsive-item" src="http://db.chiffon.local/ReportServer/Pages/ReportViewer.aspx?/KV/%E6%AF%8F%E6%97%A5%E6%A2%9D%E7%A2%BC%E7%94%A2%E5%93%81%E5%BA%AB%E5%AD%98%E8%A1%A801&rs:Embed=true" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'main/base.html' %}
+{% block title %}-P0012{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">WMS發料查詢</a>{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col">
+        <div class="card">
+            
+            <div class="card-body">
+                <div class="embed-responsive embed-responsive-4by3">
+                    <iframe class="embed-responsive-item" src="http://192.168.66.172/PickoutDetail" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

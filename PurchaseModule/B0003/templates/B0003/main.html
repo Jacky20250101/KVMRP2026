@@ -1,0 +1,20 @@
+{% extends 'main/base.html' %}
+{% block title %}-B0003{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">B0003-BPM毛雞車運費明細表</a>{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="card-title">BPM毛雞車運費明細表</h5>
+            </div>
+            <div class="card-body">
+                <div class="embed-responsive embed-responsive-4by3">
+                    <iframe class="embed-responsive-item" src="http://db.chiffon.local/ReportServer/Pages/ReportViewer.aspx?%2fKV%2fchickencarTvalue&rs:Embed=true" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

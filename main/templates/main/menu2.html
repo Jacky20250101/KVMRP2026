@@ -1,0 +1,131 @@
+<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav">
+        <li class="nav-item active">
+            <a class="nav-link" href="{% url 'main:main' %}">首頁 <span class="sr-only">(current)</span></a>
+        </li>
+        {% if user.is_superuser %}
+        <li class="nav-item active dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="test" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                測試區
+            </a>
+            <div class="dropdown-menu dropright" aria-labelledby="test">
+                <a class="dropdown-item" href="{% url 'KV0003:main' %}">KV0003-壓力測試</a>
+                <a class="nav-link dropdown-toggle text-dark" href="#" id="test2" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    測試區
+                </a>
+                <div class="dropdown-menu" aria-labelledby="test2">
+                    <a class="dropdown-item" href="{% url 'KV0003:main' %}">KV0003-壓力測試</a>
+                </div>
+            </div>
+        </li>
+        {% endif %}
+        {% if user.is_authenticated %}
+        <li class="nav-item active dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="PurchaseManagement" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                採購管理
+            </a>
+            <div class="dropdown-menu" aria-labelledby="PurchaseManagement">
+                <a class="dropdown-item" href="{% url 'Purchase:B0001:main' %}">B0001-BPM毛雞派車通知單</a>
+                <a class="dropdown-item" href="{% url 'Purchase:B0002:main' %}">B0002-BPM毛雞結帳單</a>
+                <a class="dropdown-item" href="{% url 'Purchase:B0003:main' %}">B0003-BPM毛雞車運費明細表</a>
+                <a class="dropdown-item" href="{% url 'Purchase:B0004:main' %}">B0004-BPM抓雞工資統計表</a>
+                <a class="dropdown-item" href="{% url 'Purchase:B0005:main' %}">B0005-代碼參數設定</a>
+                <a class="dropdown-item" href="{% url 'Purchase:B0006:main' %}">B0006-油價設定</a>
+            </div>
+        </li>
+        <li class="nav-item active dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="produceManagement" role="button" data-toggle="dropdown"
+               aria-haspopup="true"
+               aria-expanded="false"
+               data-submenu>
+                生產管理
+            </a>
+            <div class="dropdown-menu" aria-labelledby="produceManagement">
+                <div class="dropdown dropright dropdown-submenu">
+                    <button class="dropdown-item dropdown-toggle" type="button" data-toggle="dropdown">
+                        TT作業
+                    </button>
+                    <div class="dropdown-menu">
+                        <button class="dropdown-item" type="button" onclick="location.href='{% url 'KV0002:main' %}'">KV0002-生產入庫</button>
+                    </div>
+                </div>
+                <a class="dropdown-item" href="{% url 'Produce:P0001:main' %}">P0001-產出統計</a>
+				<a class="dropdown-item" href="{% url 'Produce:P00011:main' %}">P00011產出統計by帳號</a>
+                <a class="dropdown-item" href="{% url 'Produce:P0002:main' %}">P0002-磅秤工單</a>
+                <a class="dropdown-item" href="{% url 'Produce:P0003:main' %}">P0003-磅秤標籤</a>
+                <a class="dropdown-item" href="{% url 'Produce:P0004:main' %}">P0004-生產明細</a>
+				<a class="dropdown-item" href="{% url 'Produce:P0005:main' %}">P0005-工單產出率</a>
+				<a class="dropdown-item" href="{% url 'Produce:P0006:main' %}">P0006-生產資料</a>
+				<a class="dropdown-item" href="{% url 'Produce:P0007:main' %}">P0007-生產入庫資料</a>
+				<a class="dropdown-item" href="{% url 'Produce:P0008:main' %}">P0008-發料查詢</a>
+            </div>
+        </li>
+        <li class="nav-item active dropdown">
+            <a class="nav-link dropdown-toggle"
+               href="#"
+               id="sellManagement"
+               role="button"
+               data-toggle="dropdown"
+               aria-haspopup="true"
+               aria-expanded="false"
+               data-submenu>
+                銷售管理
+            </a>
+            <div class="dropdown-menu" aria-labelledby="sellManagement">
+                <div class="dropdown dropright dropdown-submenu">
+                    <button class="dropdown-item dropdown-toggle" type="button" data-toggle="dropdown">
+                        空藍管理
+                    </button>
+                    <div class="dropdown-menu">
+                        <button class="dropdown-item" type="button" onclick="location.href='{% url 'Sell:S0010:main' %}'">S0010-TT調撥空籃結算表</button>
+                        <button class="dropdown-item" type="button" onclick="location.href='{% url 'Sell:S0011:main' %}'">S0011-TT委外空籃回收對帳單</button>
+                    </div>
+                </div>
+                <a class="dropdown-item" href="{% url 'Sell:S0001:main' %}">S0001-揀貨維護</a>
+                <a class="dropdown-item" href="{% url 'Sell:S0002:main' %}">S0002-TT出貨明細表</a>
+                <a class="dropdown-item" href="{% url 'Sell:S0003:main' %}">S0003-TT出貨產品統計表</a>
+                <a class="dropdown-item" href="{% url 'Sell:S0004:main' %}">S0004-TT銷貨清冊</a>
+                <a class="dropdown-item" href="{% url 'Sell:S0005:main' %}">S0005-條碼-每日出庫明細表</a>
+                <a class="dropdown-item" href="{% url 'Sell:S0006:main' %}">S0006-出貨作業</a>
+                <a class="dropdown-item" href="{% url 'Sell:S0007:main' %}">S0007-TT運輸明細表</a>
+                <a class="dropdown-item" href="{% url 'Sell:S0008:main' %}">S0008-TT調撥明細</a>
+                <a class="dropdown-item" href="{% url 'Sell:S0009:main' %}">S0009-TT運輸工作</a>
+				<a class="dropdown-item" href="{% url 'Sell:S00031:main' %}">S0031-WEBTT出貨產品統計表</a>
+            </div>
+        </li>
+        <li class="nav-item active dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="inventoryManagement" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                庫存管理
+            </a>
+            <div class="dropdown-menu" aria-labelledby="inventoryManagement">
+                <a class="dropdown-item" href="{% url 'KV0001:main' %}">KV0001-揀貨資料</a>
+                <a class="dropdown-item" href="{% url 'KV0004:main' %}">KV0004-庫存調整</a>
+                <a class="dropdown-item" href="{% url 'Inventory:I0001:main' %}">I0001-標籤刪除</a>
+                <a class="dropdown-item" href="{% url 'Inventory:I0002:main' %}">I0002-標籤刪除還原</a>
+                <a class="dropdown-item" href="{% url 'Inventory:I0003:main' %}">I0003-揀貨出庫</a>
+				<a class="dropdown-item" href="{% url 'Inventory:I00031:main' %}">New - 揀貨出庫</a>
+                <a class="dropdown-item" href="{% url 'Inventory:I0004:main' %}">I0004-新增揀貨條碼</a>
+                <a class="dropdown-item" href="{% url 'Inventory:I0005:main' %}">I0005-揀貨出庫還原</a>
+                <a class="dropdown-item" href="{% url 'Inventory:I0006:main' %}">I0006-刪除揀貨條碼</a>
+                <a class="dropdown-item" href="{% url 'Inventory:I0007:main' %}">I0007-條碼產品庫存表</a>
+				<a class="dropdown-item" href="{% url 'Inventory:I0008:main' %}">I0008-PDA上傳統計資料</a>
+            </div>
+        </li>
+        <li class="nav-item active dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="ReportManagement" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                報表管理
+            </a>
+            <div class="dropdown-menu" aria-labelledby="ReportManagement">
+                <a class="dropdown-item" href="{% url 'Report:R0001:main' %}">R0001-國內公差費用報銷彙總</a>
+                <a class="dropdown-item" href="{% url 'Report:R0002:main' %}">R0002-業務公差費用報銷彙總</a>
+            </div>
+        </li>
+        <li class="nav-item active"><a class="nav-link" href="{% url 'account:logout' %}">登出&nbsp;({{ user.fullName }})</a></li>
+        {% else %}
+        <li class="nav-item active"><a class="nav-link" href="{% url 'account:login' %}">登 入</a></li>
+        {% endif %}
+    </ul>
+</div>

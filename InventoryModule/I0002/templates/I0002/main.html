@@ -1,0 +1,78 @@
+{% extends 'main/base.html' %}
+{% block title %}-I0002{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">I0002-標籤刪除還原</a>{% endblock %}
+{% block content %}
+
+<div class="row justify-content-md-center hidden-print">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="card-title">查詢條件</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">刪除日期：</div>
+                    <div class="col-md-9">
+                        <div class="input-group" id="datetimepicker" data-target-input="nearest">
+                            <input type="text" class="form-control datetimepicker-input" data-target="#datetimepicker" id="date"/>
+                            <div class="input-group-append" data-target="#datetimepicker" data-toggle="datetimepicker">
+                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">營運中心:</div>
+                    <div class="col-md-9">
+                        <select class="form-control" id="sel1">
+                            <option value="" selected="selected">請選擇</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="text-right">
+                    <button type="button" class="btn btn-success" id="btn1">查詢</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="card-title">標籤資料</h5>
+            </div>
+            <div class="card-body">
+                <div id="warehoseBtn" class="btn-group  hidden-print">
+                    <button id="btn_ShipTrue" type="button" class="btn btn-outline-secondary" onclick="barcodeReDel();">
+                        <span class="glyphicon glyphicon-repeat" aria-hidden="true">標籤還原</span>
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover table-sm" data-maintain-meta-data="true" id="barcodeDate"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 等待資料處理完成 -->
+<div class="modal fade" id="loadingWait" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="false" data-keyboard="false">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        資料處理中...
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'I0002/js/main.js' %}"></script>
+{% endblock %}

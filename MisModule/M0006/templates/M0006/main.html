@@ -1,0 +1,77 @@
+{% extends 'main/base.html' %}
+{% block title %}-M0006{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">M0006-產出設定</a>{% endblock %}
+{% block content %}
+<div class="row justify-content-md-center hidden-print">
+    <div class="col-md-11">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-1-5">
+                        日期:
+                    </div>
+                    <div class="col-md-3">
+                        <div class="input-group" id="datetimepicker" data-target-input="nearest">
+                            <input type="text" class="form-control datetimepicker-input" data-target="#datetimepicker" id="date"/>
+                            <div class="input-group-append" data-target="#datetimepicker" data-toggle="datetimepicker">
+                              <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                            </div>
+                        </div>
+                    </div>
+					<div class="col-md-1-5">
+                        產出地:
+                    </div>
+					<div class="col-md-2">
+						<select class="form-control" id="Beh">
+						<option value="C20003" selected="selected">東峰</option>
+						<option value="C10167" >大成</option>
+						<option value="A40567" >鹽水</option>
+						</select>
+                    </div>
+					<div class="text-right">
+                    <button type="button" class="btn btn-success" id="btn1">查詢</button>
+					</div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+						   
+
+<!--資料功能按鈕-->
+<div id="toolbar" class="btn-group">
+    <button id="btn_ShipTrue" type="button" class="btn btn-outline-secondary" onclick="SaveData();">
+        <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>儲存
+    </button>
+
+</div>
+
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="panel-title">拉單資料</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover table-sm text-nowrap"
+                           id="produceData"
+                           data-show-multi-sort="true"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'M0006/js/main.js' %}?version=3"></script>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends 'main/base.html' %}
+{% block title %}-B0006{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">B0006-油價設定</a>{% endblock %}
+{% block content %}
+
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="card-title">油價設定</h5>
+            </div>
+            <div class="card-body">
+                <div id="warehoseBtn" class="btn-group  d-print-none">
+                    <button id="btn_print" type="button" class="btn btn-outline-secondary" onclick="myFunction()">
+                        <span class="glyphicon glyphicon-pencil" aria-hidden="true">修改</span>
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table
+                            class="table"
+                            data-maintain-meta-data="true"
+                            id="data"
+                            data-show-multi-sort="true"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">資料修改</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="container-fluid">
+                    <form>
+                        <div class="form-group row" hidden>
+                            <label for="id">序號</label>
+                            <input type="text" id="id"/>
+                        </div>
+                        <div class="form-group row" >
+                             <label for="vtype" class="col-md-4">代碼</label>
+                            <input class="col-md-8" type="text" id="vtype" disabled/>
+                        </div>
+                        <div class="form-group row">
+                             <label for="vtypename" class="col-md-4">名稱</label>
+                            <input class="col-md-8" type="text" id="vtypename" disabled/>
+                        </div>
+                        <div class="form-group row">
+                             <label for="Vtypedate" class="col-md-4">日期</label>
+                            <input class="col-md-8" type="text" id="Vtypedate" disabled/>
+                        </div>
+                        <div class="form-group row">
+                             <label for="Vtypevalue" class="col-md-4">參數值</label>
+                            <input class="col-md-8" type="text" id="Vtypevalue"/>
+                        </div>
+                    </form>
+                    </div>
+                </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" id="savebtn" onclick="saveData()">修改</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'B0006/js/main.js' %}?version=1"></script>
+{% endblock %}

@@ -1,0 +1,158 @@
+{% extends 'main/base.html' %}
+{% block title %}-P0001{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">P0001-產出統計</a>{% endblock %}
+{% block content %}
+
+<div class="row justify-content-md-center d-print-none">
+    <div class="col-md-11">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+			</div>
+			<div class="card-body">
+                <div class="row">
+                    <div class="col-md-1-5">
+                        產出日期：
+                    </div>
+                    <div class="col-md-2">
+                        <div class="input-group" id="datetimepicker" data-target-input="nearest">
+                            <input type="text" class="form-control datetimepicker-input" data-target="#datetimepicker" id="date"/>
+                            <div class="input-group-append" data-target="#datetimepicker" data-toggle="datetimepicker">
+                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                            </div>
+                        </div>
+                    </div>
+					<div class="col-md-1-5">
+                        中心:
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-control" id="sel1">
+                            <option value="" selected="selected">請選擇</option>
+                        </select>
+                    </div>
+					<div class="col-md-1-5">
+                        狀態:
+                    </div>
+                    <div class="col-sm-2">
+                        <select class="form-control" id="status">
+							<option value="1" selected="selected">全選</option>
+							<option value="2" >永康生產</option>
+                            <!--<option value="2">當日</option>-->
+                        </select>
+                    </div>
+					<div class="text-right">
+						<button type="button" class="btn btn-success" id="btn1">查詢</button>
+						<button type="button" class="btn btn-success" id="btn2">標籤單位查詢</button>
+					</div>
+					
+                </div>
+                
+                
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+            </div>
+			<ul class="nav nav-tabs" id="myTabs">
+			<li class="nav-item">
+				<a class="nav-link active" id="tab1-tab" data-bs-toggle="tab" href="#tab1">生產統計1</a>
+			</li>
+			<li class="nav-item">
+				<a class="nav-link" id="tab2-tab" data-bs-toggle="tab" href="#tab2">生產統計2</a>
+			</li>
+			</ul>
+			<div class="tab-content mt-2">
+			<div class="tab-pane fade show active" id="tab1">
+            <div class="card-body">
+                <!--主資料功能按鈕-->
+                <div id="warehoseBtn" class="btn-group">
+                    <button id="btn_print1" type="button" class="btn btn-outline-secondary" onclick="myFunction()">
+                        <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
+                    </button>
+					<button id="btn_print2" type="button" class="btn btn-outline-secondary" onclick="myFunction2()">
+                        <span class="glyphicon glyphicon-print" aria-hidden="true">凍品</span>
+                    </button>
+					<button id="btn_print3" type="button" class="btn btn-outline-secondary" onclick="ForzeToExcel()">
+                        <span class="glyphicon glyphicon-print" aria-hidden="true">凍品Excel</span>
+                    </button>
+                    <button id="btn_print4" type="button" class="btn btn-outline-secondary" onclick="myFunction_s()">
+                        <span class="glyphicon glyphicon-print" aria-hidden="true">明細</span>
+                    </button>
+					<button id="btn_print5" type="button" class="btn btn-outline-secondary" onclick="myFunctionDong()">
+                        <span class="glyphicon glyphicon-print" aria-hidden="true">TF(CT)</span>
+					</button>	
+					<button id="btn_print6" type="button" class="btn btn-outline-secondary" onclick="myFunctionDongCN()">
+                        <span class="glyphicon glyphicon-print" aria-hidden="true">TF(CN)</span>
+                    </button>
+					<button id="btn_print7" type="button" class="btn btn-outline-secondary" onclick="myFunctionDachang()">
+                        <span class="glyphicon glyphicon-print" aria-hidden="true">DC</span>
+                    </button>
+					<button id="btn_print8" type="button" class="btn btn-outline-secondary" onclick="myFunctionDachang24()">
+                        <span class="glyphicon glyphicon-print" aria-hidden="true">DC24</span>
+                    </button>
+					
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover table-sm"
+                           id="produceData"
+                           data-show-multi-sort="true"
+                           data-detail-view="true"
+                           data-detail-formatter="detailFormatter"
+                    ></table>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="row">
+                    <div class="col-6">
+                        <div class="row">
+                            <div class="col">
+                                <div class="input-group input-group-sm">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">數量合計:</span>
+                                    </div>
+                                    <input id="amount" type="text" class="form-control" disabled>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="input-group input-group-sm">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">重量合計:</span>
+                                    </div>
+                                    <input id="weight" type="text" class="form-control" placeholder="twitterhandle" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6"></div>
+                </div>
+            </div>
+			</div><!-----tab1--->
+			<div class="tab-pane fade" id="tab2">
+				<div class="card-body">
+				<div class="table-responsive">
+						<table class="table table-striped table-bordered table-hover table-sm"
+                           id="prodData"
+                           data-show-multi-sort="true"
+                           data-detail-view="true"
+                           data-detail-formatter="detailFormat">
+                    </table>
+					</div>
+				</div>
+			</div>
+			
+			</div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'P0001/js/main.js' %}?version=3"></script>
+{% endblock %}

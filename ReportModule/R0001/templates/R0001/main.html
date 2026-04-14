@@ -1,0 +1,22 @@
+{% extends 'main/base.html' %}
+{% block title %}-R0001{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">R0001-國內公差費用報銷彙總</a>{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="card-title">國內公差費用報銷彙總</h5>
+            </div>
+            <div class="card-body">
+                <div class="embed-responsive embed-responsive-4by3">
+                    <!--<iframe class="embed-responsive-item" src="http://db.chiffon.local/ReportServer/Pages/ReportViewer.aspx?%2fOA%2fBP8-091-03%E5%9C%8B%E5%85%A7%E5%85%AC%E5%B7%AE%E8%B2%BB%E7%94%A8%E5%A0%B1%E9%8A%B7%E5%BD%99%E7%B8%BD%E5%A0%B1%E8%A1%A8&rs:Embed=true" allowfullscreen></iframe>-->
+					<iframe class="embed-responsive-item" src="http://192.168.66.251/ReportMgr/Pages/Report.aspx?ItemPath=%2fOA%2fBP8-091-03%u570b%u5167%u516c%u5dee%u8cbb%u7528%u5831%u92b7%u5f59%u7e3d%u5831%u8868" allowfullscreen></iframe>
+					
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

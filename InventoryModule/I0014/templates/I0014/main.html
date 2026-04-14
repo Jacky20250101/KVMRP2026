@@ -1,0 +1,69 @@
+{% extends 'main/base.html' %}
+{% block title %}-I0014{% endblock %}
+{% load static %}
+{% block brand %}<a class="navbar-brand active h1">I0014-CAS 凍籃出貨</a>{% endblock %}
+{% block content %}
+<div class="row justify-content-md-center hidden-print">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="card-title">
+                    查詢條件
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        揀貨日:
+                    </div>
+                    <div class="col-md-9">
+                        <div class="input-group" id="datetimepicker" data-target-input="nearest">
+                            <input type="text" class="form-control datetimepicker-input" data-target="#datetimepicker" id="date"/>
+                            <div class="input-group-append" data-target="#datetimepicker" data-toggle="datetimepicker">
+                              <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="text-right">
+                    <button type="button" class="btn btn-success" id="btn1">查詢</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="card-title">資料</h5>
+            </div>
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover table-sm" data-maintain-meta-data="true" id="PickDate"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 等待資料處理完成 -->
+<div class="modal fade" id="loadingWait" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="false" data-keyboard="false">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        資料處理中...
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'I0014/js/main.js' %}?version=1"></script>
+{% endblock %}
