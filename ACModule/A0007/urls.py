@@ -4,6 +4,13 @@ app_name = 'A0007'
 
 urlpatterns = [
     path('', views.main, name='main'),
-    path('produceCode/', views.produceCode, name='produceCode'),
-    path('EntryStock/', views.EntryStock, name='EntryStock'),
+    path('ACPPList/', views.ACPPList, name='ACPPList'),
+    path('PickMin/', views.PickMin, name='PickMin'),
+    path('Saveit/', views.Saveit, name='Saveit'),
+    path('aacrptzci/', views.aacrptzci, name='aacrptzci'),
+    path('PickDetail/', views.PickDetail, name='PickDetail'),
+    path('ACNO/', views.ACNO, name='ACNO'),
+    path('Delitem/', views.Delitem, name='Delitem'),
+
+
 ]

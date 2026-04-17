@@ -3,7 +3,7 @@ from DBConnect import DBComector
 
 def PROD(comp):
     
-    sql = f""" select partno=prjID,partdesc=prjName,remark from aacProject with (nolock) where compid='{comp}' order by prjID """
+    sql = f""" select partno=projectno,partdesc=projectname,remark from aacProject with (nolock) where compid='{comp}' order by projectno """
     return DBComector.executeQuery('BOOL', sql)
     
     

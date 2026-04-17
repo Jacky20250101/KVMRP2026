@@ -12,7 +12,7 @@ logging.basicConfig(filename='D:\\Logs\\2026\\'+log_filename,
 def ACPPList(comp):
     
     sql = f"""
-        select cpno,pdebit=CAST(ROUND(pdebit) AS INT) ,pcredit=CAST(ROUND(pcredit) AS INT),remark,dodt=convert(varchar(10),dodt,121) from aaccpp
+        select cpno,pdebit=CAST(ROUND(pdebit,0) AS INT) ,pcredit=CAST(ROUND(pcredit,0) AS INT),remark,dodt=convert(varchar(10),dodt,121) from aaccpp
         where compid='{comp}'
 		order by dodt desc
     """
@@ -29,7 +29,6 @@ def ACNO(comp):
         order by acno
     """
     return DBComector.executeQuery('BOOL', sql)
-
     
 def PJlist(comp):
     sql = f"""
@@ -38,6 +37,7 @@ def PJlist(comp):
     return DBComector.executeQuery('BOOL', sql)
     
 def PickMin(comp,tbid):
+    
     sql = f"""
         
     select a.sortno,a.acno, acname,a.dctype,a.dctype ,dcname = case when a.dctype='1' then '借' else '貸' end,projectno=isnull(projectno,''),projectname=isnull(projectname,''), a.pdebit,a.pcredit,a.Remark,seqno,MSTATUS='' from aaccpi a with (nolock)
@@ -110,6 +110,12 @@ def PickDetail01(tbid,seqno):
     
 def up_SQL(sqltemp,sqllist):
     DBComector.executeList('KV-198', sqltemp ,sqllist)
+
+def execSQLlist_safe(sqllist):
+    """執行參數化 SQL"""
+    for sql, params in sqllist:
+        logging.info(f"SQL: {sql}, Params: {params}")
+        DBComector.executeSQL('BOOL', sql, params)
 
 def execSQLlist(sqllist):
     for sql in sqllist:

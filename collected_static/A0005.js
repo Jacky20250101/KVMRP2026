@@ -22,6 +22,75 @@ $(function(){
 
     
 });
+let messageTimer = null;
+const getStatusBox = () => $('#pdfStatusMessage');
+const getStatusText = () => $('#statusText');
+const getStatusIcon = () => $('#statusIcon');
+// 封裝訊息控制中心
+const MessageInfo = {
+    // 顯示「進行中」
+	show: function(msg) {
+        
+		if (messageTimer) {
+            clearTimeout(messageTimer);
+            messageTimer = null;
+        }
+        // 2. 顯示並設定為進行中狀態
+        getStatusText().text(msg || '處理中...');
+        getStatusIcon().show();
+        getStatusBox()
+            .removeClass('alert-success alert-danger')
+            .addClass('alert-info')
+            .stop(true, true)
+            .fadeIn();
+
+        // 3. 設定 10 秒（10000 毫秒）後自動關閉
+        messageTimer = setTimeout(function() {
+            getStatusBox().fadeOut(1000, function() {
+                // 隱藏後的清理（可選）
+                getStatusIcon().hide();
+            });
+            messageTimer = null; // 清除計時器變數
+        }, 10000);
+					  
+    },
+
+    // 顯示「成功」並在 5 秒後關閉
+    success: function(msg) {
+        
+        if (messageTimer) clearTimeout(messageTimer);
+
+        // 2. 更新樣式
+        getStatusText().text(msg || '完成！');
+        getStatusIcon().hide();
+        getStatusBox().removeClass('alert-info alert-danger').addClass('alert-success')
+                      .stop(true, true).show();
+
+        // 3. 【核心修正】務必將計時器存入變數，並確保呼叫的是 getStatusBox()
+        messageTimer = setTimeout(function() {
+            console.log("計時器觸發：準備關閉訊息框");
+            getStatusBox().fadeOut(function() {
+                messageTimer = null; // 動畫結束後清空
+            });
+        }, 2000); // 6秒後關閉
+    },
+
+    // 顯示「失敗」並在 5 秒後關閉
+    error: function(msg) {
+        if (messageTimer) clearTimeout(messageTimer);
+
+        getStatusText().text(msg || '發生錯誤');
+        getStatusIcon().hide();
+        getStatusBox().removeClass('alert-info alert-success').addClass('alert-danger')
+                      .stop(true, true).show();
+
+        messageTimer = setTimeout(function() {
+            getStatusBox().fadeOut(function() {
+                messageTimer = null;
+            });
+        }, 6000); // 錯誤訊息留久一點
+    }
+};
 
 $('#btn1').click(function(){
     $('#tab1-tab').tab('show');
@@ -107,9 +176,9 @@ function PickMin(partno,partdesc,remark)
 {
 	$('#tab2-tab').tab('show');
 	$('#mode').val('1');
-	$('#prjID').val(partno);
+	$('#projectno').val(partno);
     // 設定 select 的值
-    $("#prjName").val(partdesc)
+    $("#projectname").val(partdesc)
 	$("#remark").val(remark)
        
 }
@@ -197,8 +266,8 @@ function Saveit()
             data: JSON.stringify({
                 datas : data,
 				//unitdesc : $('#unitdesc').val(),
-				pkkey : "compid,prjID",
-				columns : "compid,prjID,prjName,remark",
+				pkkey : "compid,projectno",
+				columns : "compid,projectno,projectname,remark",
 				tablename : "aacProject",
 				mode : $('#mode').val(),
             }),
@@ -207,7 +276,7 @@ function Saveit()
             //async:false,
             success: function(data) {
 
-                alert(data.resp);
+                 MessageInfo.show(data.resp);
             },
 			complete : uonblur()
         });
@@ -232,6 +301,7 @@ function Save3()
             success: function(data) {
                 //unWait()
                 //$('#scan').bootstrapTable('refresh');
+
                 alert('處理成功');
             },
             //beforeSend: unWait(), //在完成請求前執行

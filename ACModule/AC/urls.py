@@ -10,5 +10,6 @@ urlpatterns = [
     path('A0006/', include('A0006.urls', namespace='A0006')),
     path('A0007/', include('A0007.urls', namespace='A0007')),
     path('A0008/', include('A0008.urls', namespace='A0008')),
+    path('A0009/', include('A0009.urls', namespace='A0009')),
 
 ]

@@ -49,9 +49,14 @@
         </div>
     </div>
 </div>
-
+<div id="pdfStatusMessage" style="display:none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999; min-width: 250px; text-align: center;" class="alert alert-info shadow">
+    <span id="statusIcon" class="spinner-border spinner-border-sm" role="status"></span>
+    <span id="statusText" style="margin-left: 10px;">讀取中...</span>
+    <input type="hidden" id="mode">
+</div>
 <div class="row justify-content-md-center">
     <div class="col">
+
         <div class="card">
             <ul class="nav nav-tabs" id="myTabs">
 				<li class="nav-item" id="ll01">
@@ -89,11 +94,11 @@
                         <div style="display: flex; align-items: center;">
 							<div class="newaddtbleft bg-lightblue">單位代碼</div>
 							<div style="white-space: nowrap;">
-								<input type="text" size="8" id="prjID" name="w">
+								<input type="text" size="8" id="projectno" name="w">
 							</div>
 							<div class="newaddtbleft bg-lightblue">單位名稱</div>
 							<div style="white-space: nowrap;">
-								<input type="text" size="20" id="prjName" name="w">
+								<input type="text" size="20" id="projectname" name="w">
 							</div>
 							<div class="newaddtbleft bg-lightblue">說明</div>
 							<div style="white-space: nowrap;">
@@ -117,5 +122,5 @@
 {% endblock %}
 
 {% block js %}
-<script src="{% static 'A0005.js' %}?version=2"></script>
+<script src="{% static 'A0005.js' %}?version=3"></script>
 {% endblock %}
